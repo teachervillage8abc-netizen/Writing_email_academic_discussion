@@ -1,0 +1,3328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEFL Writing X-Ray Studio | Structural & Discourse Trainer</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Inspired by Annotated Academic Exemplars)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #f4f7f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-prompt: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+
+      /* Academic Teal & Navy Theme (Twinkl Exemplar Inspired) */
+      --brand-navy: #0c4a6e;
+      --brand-teal: #0d9488;
+      --brand-teal-light: #ccfbf1;
+      --brand-teal-bg: #f0fdfa;
+
+      /* Structure Track Colors (Left/Top Badges) */
+      --struct-bg: #ecfdf5;
+      --struct-border: #6ee7b7;
+      --struct-text: #065f46;
+      --struct-accent: #10b981;
+
+      /* Language Feature Track Colors (Right/Bottom Badges) */
+      --lang-bg: #fdf2f8;
+      --lang-border: #f9a8d4;
+      --lang-text: #9d174d;
+      --lang-accent: #ec4899;
+
+      /* Cohesion / Flow Track Colors */
+      --flow-bg: #eff6ff;
+      --flow-border: #93c5fd;
+      --flow-text: #1e40af;
+
+      /* Amber Highlight for Active Sentence / Checklist */
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION HEADER
+       ========================================================================== */
+    .topbar {
+      background: linear-gradient(135deg, #082f49 0%, #0c4a6e 60%, #115e59 100%);
+      color: #ffffff;
+      padding: 0.9rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: #bae6fd;
+      font-weight: 400;
+    }
+
+    /* Section Switcher Tabs */
+    .mode-tabs {
+      display: flex;
+      background: rgba(8, 47, 73, 0.65);
+      padding: 0.3rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      gap: 0.35rem;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-tab.active {
+      background: #ffffff;
+      color: #0c4a6e;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(12, 74, 110, 0.12);
+      color: inherit;
+      font-weight: 700;
+    }
+
+    .mode-tab:not(.active) .tab-badge {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-template-bank {
+      appearance: none;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-template-bank:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       SAMPLE SELECTOR BAR (8 Samples per Section)
+       ========================================================================== */
+    .sample-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .sample-bar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 0.15rem;
+    }
+
+    .sample-bar-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sample-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: nowrap;
+    }
+
+    .sample-pill {
+      appearance: none;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .sample-pill:hover {
+      border-color: var(--brand-teal);
+      color: var(--brand-navy);
+      background: var(--brand-teal-bg);
+    }
+
+    .sample-pill.active {
+      background: var(--brand-navy);
+      border-color: var(--brand-navy);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sample-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .sample-pill.active .sample-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       MAIN WORKSPACE GRID
+       ========================================================================== */
+    .workspace {
+      max-width: 1400px;
+      width: 100%;
+      margin: 1.25rem auto 2.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      flex: 1;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .time-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .card-body {
+      padding: 1.15rem;
+    }
+
+    /* Left Column: Prompt & Live Rubric Checklist */
+    .prompt-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+      line-height: 1.35;
+    }
+
+    .prompt-context {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      background: var(--bg-prompt);
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--brand-navy);
+      margin-bottom: 1rem;
+      line-height: 1.55;
+    }
+
+    .discussion-post {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      margin-top: 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    .discussion-post-author {
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--brand-navy);
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .author-tag {
+      font-size: 0.68rem;
+      padding: 0.08rem 0.4rem;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .author-tag.prof {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    /* Live Prompt & Rubric Checklist */
+    .checklist-section {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-medium);
+    }
+
+    .checklist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+
+    .checklist-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .checklist-score {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--struct-text);
+      background: var(--struct-bg);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--struct-border);
+    }
+
+    .checklist-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.83rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .checklist-item.completed {
+      background: var(--struct-bg);
+      border-color: var(--struct-border);
+      color: var(--struct-text);
+      font-weight: 500;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-medium);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.12rem;
+      background: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .checklist-item.completed .check-box {
+      background: var(--struct-accent);
+      border-color: var(--struct-accent);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       RIGHT COLUMN: X-RAY STAGE & DUAL-LAYER ANNOTATOR
+       ========================================================================== */
+    .xray-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Controls Toolbar */
+    .controls-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .step-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0f766e;
+      border-color: #0f766e;
+    }
+
+    .btn-toggle-xray {
+      background: var(--flow-bg);
+      border-color: var(--flow-border);
+      color: var(--flow-text);
+    }
+
+    .btn-toggle-xray.active {
+      background: #1e40af;
+      border-color: #1e40af;
+      color: #ffffff;
+    }
+
+    .progress-tracker {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 180px;
+      max-width: 300px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: var(--border-light);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-teal), var(--struct-accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Exemplar Document Canvas (Inspired by Attached Annotated Guides) */
+    .exemplar-sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .exemplar-banner {
+      background: linear-gradient(90deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .legend-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .document-body {
+      padding: 1.5rem 1.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: var(--text-primary);
+      background-image: radial-gradient(#e2e8f0 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      background-color: #ffffff;
+    }
+
+    .sentence-block {
+      display: inline;
+      padding: 0.18rem 0.35rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      border-bottom: 2px solid transparent;
+    }
+
+    .sentence-block.unrevealed {
+      display: none;
+    }
+
+    .sentence-block.revealed {
+      color: #334155;
+      border-bottom-color: #cbd5e1;
+    }
+
+    .sentence-block.revealed:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .sentence-block.active-focus {
+      background-color: var(--amber-bg);
+      color: #0f172a;
+      border-bottom: 2.5px solid #f59e0b;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+      font-weight: 500;
+    }
+
+    .sentence-num-tag {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 800;
+      vertical-align: super;
+      color: var(--brand-teal);
+      background: var(--brand-teal-bg);
+      border: 1px solid #99f6e4;
+      padding: 0.02rem 0.32rem;
+      border-radius: 4px;
+      margin-right: 0.2rem;
+      user-select: none;
+    }
+
+    .sentence-block.active-focus .sentence-num-tag {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
+    .paragraph-break {
+      display: block;
+      height: 0.85rem;
+    }
+
+    .ghost-hint {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-medium);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       DUAL-LAYER X-RAY INSPECTOR PANEL (Structure vs. Language Features)
+       ========================================================================== */
+    .xray-inspector {
+      background: var(--bg-surface);
+      border: 2px solid var(--brand-navy);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0.6;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .inspector-top {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .inspector-step-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .xray-pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.25);
+    }
+
+    .rubric-tag-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fde68a;
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+
+    @media (max-width: 780px) {
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .xray-box {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      border: 1px solid var(--border-light);
+    }
+
+    /* Left Box: Structure & Framework (Green Exemplar Box) */
+    .xray-box.structure-box {
+      background: var(--struct-bg);
+      border-color: var(--struct-border);
+    }
+
+    /* Right Box: Language Features & Discourse Markers (Pink Exemplar Box) */
+    .xray-box.language-box {
+      background: var(--lang-bg);
+      border-color: var(--lang-border);
+    }
+
+    .xray-box-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .structure-box .xray-box-eyebrow {
+      color: var(--struct-text);
+    }
+
+    .language-box .xray-box-eyebrow {
+      color: var(--lang-text);
+    }
+
+    .xray-role-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .xray-explanation {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .phrase-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--lang-text);
+      border: 1px solid var(--lang-border);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+
+    .template-callout {
+      margin-top: 0.7rem;
+      padding: 0.55rem 0.75rem;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 8px;
+      border: 1px dashed var(--lang-border);
+      font-size: 0.81rem;
+      color: #831843;
+    }
+
+    .template-callout strong {
+      display: block;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Cohesion Bridge Strip at Bottom of Inspector */
+    .cohesion-strip {
+      margin: 0 1.25rem 1.25rem;
+      padding: 0.75rem 1rem;
+      background: var(--flow-bg);
+      border: 1px solid var(--flow-border);
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--flow-text);
+    }
+
+    .cohesion-strip strong {
+      white-space: nowrap;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       MODAL: EXAM-DAY TEMPLATE BANK & CHEAT SHEET
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1rem 1.4rem;
+      background: var(--brand-navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .btn-close-modal {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-close-modal:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 1.4rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 740px) {
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cheat-column {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .cheat-column h3 {
+      font-size: 0.95rem;
+      color: var(--brand-navy);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--brand-teal);
+    }
+
+    .frame-item {
+      margin-bottom: 0.75rem;
+      background: #ffffff;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .frame-move {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--struct-text);
+      margin-bottom: 0.2rem;
+    }
+
+    .frame-text {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .kbd-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    kbd {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.08rem 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & TASK MODE TABS
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TOEFL Writing X-Ray Studio</div>
+          <div class="brand-subtitle">Sentence-by-Sentence Architecture &amp; Discourse Trainer</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="TOEFL Writing Tasks">
+        <button class="mode-tab active" id="tab-email" role="tab" aria-selected="true" onclick="switchMode('email')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Write an Email (2026)
+          <span class="tab-badge">8</span>
+        </button>
+        <button class="mode-tab" id="tab-academic" role="tab" aria-selected="false" onclick="switchMode('academic')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Academic Discussion
+          <span class="tab-badge">8</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-template-bank" onclick="toggleModal(true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Exam-Day Template Bank
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SAMPLE SELECTOR STRIP (8 Scenarios)
+       ======================================================================== -->
+  <section class="sample-bar" aria-label="Sample Scenarios">
+    <div class="sample-bar-inner">
+      <span class="sample-bar-label" id="sample-bar-label">Email Prompts:</span>
+      <div class="sample-pills" id="sample-pills"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE: PROMPT + CHECKLIST (LEFT) & X-RAY SCANNER (RIGHT)
+       ======================================================================== -->
+  <main class="workspace">
+    <!-- Left Panel: Task Prompt & Dynamic Rubric Checklist -->
+    <aside class="card" aria-label="Task Prompt and Checklist">
+      <div class="card-header">
+        <span class="card-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          Task Prompt &amp; Context
+        </span>
+        <span class="time-pill" id="time-limit-badge">7 Minutes</span>
+      </div>
+      <div class="card-body">
+        <h1 class="prompt-title" id="prompt-title">Loading...</h1>
+        <div id="prompt-content"></div>
+
+        <div class="checklist-section">
+          <div class="checklist-header">
+            <span class="checklist-label" id="checklist-heading">Required Task Moves</span>
+            <span class="checklist-score" id="checklist-score">0 / 3 Covered</span>
+          </div>
+          <ul class="checklist-items" id="checklist-items"></ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Interactive Sentence-by-Sentence X-Ray Stage -->
+    <section class="xray-stage" aria-label="Interactive X-Ray Text Analyzer">
+      <!-- Navigation Controls -->
+      <div class="controls-bar">
+        <div class="step-controls">
+          <button class="btn" id="btn-prev" onclick="stepPrev()" title="Previous Sentence (Left Arrow)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+            Previous
+          </button>
+          <button class="btn btn-primary" id="btn-next" onclick="stepNext()" title="Reveal Next Sentence (Space or Right Arrow)">
+            Next Sentence
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="btn btn-toggle-xray" id="btn-reveal-all" onclick="toggleRevealAll()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="reveal-all-label">Full X-Ray View</span>
+          </button>
+          <button class="btn" id="btn-reset" onclick="resetSample()" title="Start from Sentence 1">
+            Reset
+          </button>
+        </div>
+
+        <div class="progress-tracker">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 15%;"></div>
+          </div>
+          <span class="progress-text" id="progress-text">Sentence 1 of 7</span>
+        </div>
+      </div>
+
+      <!-- Annotated Exemplar Paper -->
+      <div class="exemplar-sheet">
+        <div class="exemplar-banner">
+          <span>ANNOTATED EXEMPLAR TEXT (Click any revealed sentence to X-Ray)</span>
+          <div class="legend-pills">
+            <span class="legend-dot">Structure &amp; Move</span>
+            <span class="legend-dot">Language Feature</span>
+          </div>
+        </div>
+        <div class="document-body" id="document-body"></div>
+      </div>
+
+      <!-- Dual-Layer X-Ray Breakdown Card -->
+      <div class="xray-inspector" id="xray-inspector">
+        <div class="inspector-top">
+          <div class="inspector-step-badge">
+            <span class="xray-pulse"></span>
+            <span id="inspector-step-label">X-RAY SCAN: SENTENCE 1</span>
+          </div>
+          <span class="rubric-tag-pill" id="inspector-rubric-tag">Rubric Alignment</span>
+        </div>
+
+        <div class="inspector-grid">
+          <!-- Structure & Framework Box -->
+          <div class="xray-box structure-box">
+            <div class="xray-box-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              Structure &amp; Rhetorical Move
+            </div>
+            <div class="xray-role-title" id="xray-role-title">Salutation &amp; Register</div>
+            <p class="xray-explanation" id="xray-structure-desc"></p>
+          </div>
+
+          <!-- Language Features & Discourse Box -->
+          <div class="xray-box language-box">
+            <div class="xray-box-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Language Feature &amp; Reusable Frame
+            </div>
+            <div>
+              <span class="phrase-chip" id="xray-phrase-chip">"I'm writing because..."</span>
+            </div>
+            <p class="xray-explanation" id="xray-language-desc"></p>
+            <div class="template-callout" id="xray-template-box">
+              <strong>Memorize for Tomorrow:</strong>
+              <span id="xray-template-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cohesion & Flow Bridge -->
+        <div class="cohesion-strip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0; margin-top:2px;">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <div>
+            <strong>How It Weaves Together:</strong>
+            <span id="xray-cohesion-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kbd-hint">
+        <span>Tip: Use <kbd>&rarr;</kbd> or <kbd>Space</kbd> to step forward, <kbd>&larr;</kbd> to step back, or click any visible sentence to inspect its blueprint.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL: EXAM-DAY TEMPLATE BANK & CHEAT SHEET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="template-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title">Tomorrow's TOEFL Writing Quick-Reference Cheat Sheet</h2>
+        <button class="btn-close-modal" onclick="toggleModal(false)" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="cheat-column">
+          <h3>Task 1: Write an Email (7 Minutes | ~90–120 Words)</h3>
+          <div class="frame-item">
+            <div class="frame-move">1. Formal / Semi-Formal Greeting</div>
+            <div class="frame-text">Hello Professor [Name], / Dear Ms. [Name], / To Whom It May Concern,</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">2. Immediate Purpose + Context</div>
+            <div class="frame-text">"My name is [Name], and I [role/apartment/class]. I'm writing because of a problem I recently experienced with..."</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">3. Bullet 2: Polite Action Request</div>
+            <div class="frame-text">"Would it be possible for [person/you] to [action] so that [reason/urgency]?"</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">4. Bullet 3: Secondary Request / Follow-Up</div>
+            <div class="frame-text">"Moreover, I would really appreciate it if you could let me know [what to do / timeline]."</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">5. Sign-Off</div>
+            <div class="frame-text">"Thank you very much for your time and help. Best wishes, [Your Name]"</div>
+          </div>
+        </div>
+
+        <div class="cheat-column">
+          <h3>Task 2: Academic Discussion (10 Minutes | 110–150 Words)</h3>
+          <div class="frame-item">
+            <div class="frame-move">1. Concession + Clear Personal Stance</div>
+            <div class="frame-text">"While I appreciate the points raised by both [Student A] and [Student B], I strongly believe that [Your Thesis]."</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">2. Agree &amp; Extend a Peer's Idea</div>
+            <div class="frame-text">"I strongly agree with [Student A]'s idea that [point]. I'd add that [your new angle/consequence]..."</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">3. Concrete Illustration (Crucial for 5/5 Score)</div>
+            <div class="frame-text">"For instance, [specific real-world example, trend, or personal scenario]..."</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">4. Counterargument / Nuanced Rebuttal</div>
+            <div class="frame-text">"[Student B] raised the relevant point that [counterpoint], but he/she didn't mention that [rebuttal/solution]."</div>
+          </div>
+          <div class="frame-item">
+            <div class="frame-move">5. Closing Synthesis</div>
+            <div class="frame-text">"Therefore, focusing on [Your Stance] is the most effective way to [long-term benefit]."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DATA & APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    const TOEFL_DATA = {
+      email: [
+        {
+          id: "email-1",
+          shortTitle: "1. Missed Quiz",
+          title: "Missed Quiz — European History (Professor Lastman)",
+          timeLimit: "7 Minutes",
+          scenario: "You're enrolled in Professor Lastman's European History course, which meets on Tuesdays and Thursdays. You were absent last Thursday because of a scheduled medical appointment, and as a result you missed a short in-class quiz that counts toward your participation grade.",
+          recipient: "Write an email to your professor. In your email, do the following:",
+          checklist: [
+            "Explain why you were absent and that you understand you missed the quiz.",
+            "Ask whether you can make up the quiz or complete an alternate assignment instead.",
+            "Ask if there's anything else you should review to stay caught up."
+          ],
+          sentences: [
+            {
+              text: "Hello Professor Lastman,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Formal Academic Salutation",
+              rubricTag: "Tone & Register",
+              structureDesc: "Opens with a respectful, appropriately formal greeting tailored to a university professor. In TOEFL emails, matching the greeting to the social distance (Professor vs. Peer) immediately establishes pragmatic competence.",
+              phrase: "Hello Professor [Last Name],",
+              languageDesc: "Uses the academic title 'Professor' plus surname followed by a comma—clean, standard, and avoids overly casual openings like 'Hey'.",
+              template: "Hello Professor [Last Name], / Dear Dr. [Last Name],",
+              cohesion: "Sets the respectful tone that frames the upcoming request for an academic accommodation."
+            },
+            {
+              text: "I'm writing because unfortunately I missed last Thursday's history class due to a critical appointment at the university health clinic that I was unable to reschedule.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Purpose & Excused Reason",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "Immediately states the purpose of the email in the very first sentence and explains the exact reason for the absence, emphasizing that it was unavoidable ('critical', 'unable to reschedule').",
+              phrase: "I'm writing because unfortunately I missed... due to...",
+              languageDesc: "Combines a direct purpose clause ('I'm writing because') with an adverb of regret ('unfortunately') and causal preposition ('due to') to sound accountable rather than demanding.",
+              template: "I'm writing because unfortunately I missed [event/class] due to [unavoidable reason].",
+              cohesion: "Establishes the cause (medical absence) so the next sentence can logically state its academic consequence (the missed quiz)."
+            },
+            {
+              text: "I know that there was a quiz during the class which will impact my final participation grade.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Accountability & Consequence",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Explicitly fulfills the second half of Bullet 1: proving to the professor that you are aware of the missed quiz and understand its weight on your grade.",
+              phrase: "I know that there was... which will impact...",
+              languageDesc: "Uses a non-restrictive relative clause ('which will impact...') to smoothly connect the missed event to its grading consequence without writing a choppy second sentence.",
+              template: "I know that there was [assessment] during [session], which will impact my [grade/standing].",
+              cohesion: "Bridges the problem (missed quiz) directly into the solution request in the next sentence."
+            },
+            {
+              text: "Would it be possible to complete a makeup quiz or some other assignment so that my grade isn't affected by my absence?",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2: Polite Actionable Request",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Presents the core request clearly while offering flexibility ('a makeup quiz or some other assignment'), making it easier for a busy professor to say yes.",
+              phrase: "Would it be possible to... so that...?",
+              languageDesc: "'Would it be possible to...' is the gold-standard polite modal frame in TOEFL emails, paired with 'so that' to state a constructive goal.",
+              template: "Would it be possible to [action A] or [action B] so that [desired outcome]?",
+              cohesion: "Introduces the request, which the following sentence will justify with personal motivation."
+            },
+            {
+              text: "As you are aware, I plan to apply for graduate school next year, and I'll need a high GPA to stay competitive.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Persuasive Justification / Motivation",
+              rubricTag: "Elaboration & Support",
+              structureDesc: "Adds a brief, compelling reason why protecting the grade matters. Top-scoring TOEFL responses go beyond bare minimums by adding realistic context that motivates the reader.",
+              phrase: "As you are aware, I plan to... and I'll need...",
+              languageDesc: "Uses the shared-knowledge marker 'As you are aware' to build rapport and frame the student as serious and ambitious.",
+              template: "As you know, I plan to [future goal], so maintaining a strong record in this course is very important to me.",
+              cohesion: "Completes the grade-recovery section before pivoting to course content and staying caught up."
+            },
+            {
+              text: "I have asked a classmate to share her notes from Thursday's session so that I don't fall behind due to my absence, but if there is anything else I should review to stay caught up, please let me know.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Task 3: Proactive Effort + Final Question",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Demonstrates initiative first (already got notes from a classmate) and then directly asks Bullet 3's question about extra review materials.",
+              phrase: "I have asked... so that I don't fall behind, but if there is anything else I should review..., please let me know.",
+              languageDesc: "Uses a 'proactive action + but if...' contrast structure. Showing you already took responsibility makes the professor much happier to answer your final question.",
+              template: "I have already [proactive step], but if there is anything else I should [review/do] to stay caught up, please let me know.",
+              cohesion: "Wraps up all three prompt requirements cleanly, bringing the email to a natural, courteous close."
+            }
+          ]
+        },
+        {
+          id: "email-2",
+          shortTitle: "2. Guest Speaker",
+          title: "More Information from Speaker — Dr. Amina Rashid",
+          timeLimit: "7 Minutes",
+          scenario: "You attended a guest lecture on campus by Dr. Amina Rashid on Monday about how to stay productive and manage stress as a college student. You wanted to ask a follow-up question after the talk, but there were too many students waiting to speak with her.",
+          recipient: "Write an email to Dr. Rashid. In your email, do the following:",
+          checklist: [
+            "Explain that you attended her lecture and briefly mention what you found especially helpful.",
+            "Ask if she could share more information about the techniques she talked about.",
+            "Ask if she has any suggestions for resources you could use to improve your study habits this semester."
+          ],
+          sentences: [
+            {
+              text: "Hello Dr. Rashad,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Respectful Salutation",
+              rubricTag: "Tone & Register",
+              structureDesc: "Addresses the guest speaker by her doctoral title, establishing polite professional etiquette.",
+              phrase: "Hello Dr. [Last Name],",
+              languageDesc: "Uses standard formal punctuation and appropriate academic title.",
+              template: "Hello Dr. [Last Name],",
+              cohesion: "Opens the message politely before introducing the shared event."
+            },
+            {
+              text: "I attended your lecture on Monday about managing stress, and enjoyed it quite a lot.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Establishing Context",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "Identifies who the writer is in relation to Dr. Rashid (an attendee at Monday's campus lecture) and expresses immediate appreciation.",
+              phrase: "I attended your lecture on [day] about [topic], and enjoyed it quite a lot.",
+              languageDesc: "Clear past-tense narrative anchor ('attended... on Monday') that immediately reminds a busy guest speaker where you met.",
+              template: "I attended your [lecture/talk] on [day] about [topic], and found it truly engaging.",
+              cohesion: "Sets up the specific praise in the next two sentences."
+            },
+            {
+              text: "Several of my classmates also enjoyed it, so I must thank you for taking the time to visit our campus and give such an inspiring presentation.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Rapport & Gratitude Builder",
+              rubricTag: "Audience Awareness",
+              structureDesc: "Broadens the compliment to include classmates and thanks the speaker for visiting campus, building warm goodwill before making two requests.",
+              phrase: "I must thank you for taking the time to...",
+              languageDesc: "Uses 'so' to connect peer reaction to formal gratitude, plus the idiomatic collocation 'taking the time to'.",
+              template: "Thank you very much for taking the time to visit our campus and share your insights.",
+              cohesion: "Transitions smoothly from general praise to the specific takeaway required by Bullet 1."
+            },
+            {
+              text: "All of us found your comments about dealing with exam-related anxiety particularly useful.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Specific Helpful Takeaway",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Pinpoints the exact part of the talk that was helpful ('dealing with exam-related anxiety'), fulfilling the second half of Bullet 1.",
+              phrase: "All of us found your comments about... particularly useful.",
+              languageDesc: "Uses 'find + [noun phrase] + particularly useful'—a crisp, natural academic structure for evaluating ideas.",
+              template: "I found your comments about [specific subtopic] particularly useful.",
+              cohesion: "Anchors the topic of stress/study strategies so the follow-up request in the next sentence feels logical."
+            },
+            {
+              text: "If possible, could you share additional information about the strategies you mentioned during the talk?",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2: Request for Further Information",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Directly asks for more details on the techniques discussed in the lecture.",
+              phrase: "If possible, could you share additional information about...?",
+              languageDesc: "Softens the direct question with the conditional hedge 'If possible,' showing respect for the speaker's busy schedule.",
+              template: "If possible, could you share additional information about the [strategies/concepts] you mentioned?",
+              cohesion: "Introduces a broad request that the next sentence clarifies with concrete examples."
+            },
+            {
+              text: "Perhaps you could pass along copies of the articles you referred to, or examples of how students have put certain strategies into practice.",
+              paragraphBreakAfter: true,
+              checklistIndex: 1,
+              role: "Task 2 Elaboration: Concrete Options",
+              rubricTag: "Specificity & Development",
+              structureDesc: "Clarifies what 'additional information' looks like (articles or real student examples), making it effortless for Dr. Rashid to reply.",
+              phrase: "Perhaps you could pass along... or examples of how...",
+              languageDesc: "Uses 'Perhaps you could...' for gentle suggestion and the phrasal verb 'pass along' (natural, polite English for sharing files/links).",
+              template: "Perhaps you could pass along [articles/slides], or examples of how [people apply this].",
+              cohesion: "Finishes Bullet 2 and creates a paragraph break before introducing the second distinct request (Bullet 3)."
+            },
+            {
+              text: "Moreover, I would really appreciate it if you could recommend some resources I could utilize to improve your study habits.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Task 3: Request for Study Resources",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Transitions to the third bullet point: asking for recommendations to improve study habits this semester.",
+              phrase: "Moreover, I would really appreciate it if you could recommend...",
+              languageDesc: "Uses 'Moreover,' to stack a second polite request and 'I would really appreciate it if you could...' for high-register politeness.",
+              template: "Moreover, I would really appreciate it if you could recommend some resources to help me [goal].",
+              cohesion: "Signals a new topic (study habits) while keeping the polite tone consistent."
+            },
+            {
+              text: "Are there any books you would recommend? Or perhaps there are some websites I could check out for additional ideas.",
+              paragraphBreakAfter: true,
+              checklistIndex: 2,
+              role: "Task 3 Elaboration: Narrowing the Scope",
+              rubricTag: "Specificity & Development",
+              structureDesc: "Narrows 'resources' into two specific formats (books or websites) to guide the speaker's response.",
+              phrase: "Are there any... you would recommend? Or perhaps there are some... I could check out...",
+              languageDesc: "Pairs a direct question with a softer 'Or perhaps...' follow-up, demonstrating syntactic variety.",
+              template: "Are there any [books/tools] you would recommend? Or perhaps there are some [websites/guides] I could check out.",
+              cohesion: "Concludes the body paragraphs, leading naturally into the formal sign-off."
+            },
+            {
+              text: "Thank you very much for your time, Michael Schertzer",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Polite Sign-Off & Signature",
+              rubricTag: "Email Conventions",
+              structureDesc: "Closes with a concise expression of gratitude and the sender's full name.",
+              phrase: "Thank you very much for your time,",
+              languageDesc: "Standard professional closing formula for external guests and faculty.",
+              template: "Thank you very much for your time, [Full Name]",
+              cohesion: "Provides a clean, polite ending to the correspondence."
+            }
+          ]
+        },
+        {
+          id: "email-3",
+          shortTitle: "3. Property Leak",
+          title: "Property Damage — Greenview Properties (Ms. Park)",
+          timeLimit: "7 Minutes",
+          scenario: "You rent an apartment from Greenview Properties. Since yesterday evening, there has been a steady leak from the ceiling in your living room near the window. You have already put a bucket under the leak, but the water is starting to damage the wall and you are worried it could affect the electrical outlet nearby.",
+          recipient: "Write an email to the property manager, Ms. Park. In your email, do the following:",
+          checklist: [
+            "Explain the problem clearly, including when it started and where the leak is.",
+            "Ask for a maintenance visit as soon as possible and ask to be told a specific time when they will arrive.",
+            "Ask what you should do to prevent further damage until maintenance arrives."
+          ],
+          sentences: [
+            {
+              text: "Good afternoon Ms. Park,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Professional Salutation",
+              rubricTag: "Tone & Register",
+              structureDesc: "Greets the property manager respectfully by title and surname.",
+              phrase: "Good afternoon Ms. [Last Name],",
+              languageDesc: "A crisp business greeting ideal for property managers, landlords, or service supervisors.",
+              template: "Good afternoon Ms./Mr. [Last Name],",
+              cohesion: "Establishes a businesslike, cooperative tone."
+            },
+            {
+              text: "My name is Michael Crosby, and I rent apartment 420 in Greenview Properties.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Sender Identification & Unit Number",
+              rubricTag: "Pragmatic Clarity",
+              structureDesc: "Immediately identifies the tenant and exact apartment number—essential practical information a property manager needs before taking action.",
+              phrase: "My name is [Name], and I rent apartment [Number] in [Building].",
+              languageDesc: "Uses simple, unambiguous clauses to give key administrative details upfront.",
+              template: "My name is [Name], and I rent apartment [Number] in [Complex Name].",
+              cohesion: "Orients Ms. Park to who is writing and where the issue is located before describing the emergency."
+            },
+            {
+              text: "I'm writing to let you know that water has been leaking from the ceiling of my apartment since yesterday evening.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Problem & Timeline",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "States the core issue (ceiling water leak) and specifies exactly when it started ('since yesterday evening').",
+              phrase: "I'm writing to let you know that... has been leaking... since...",
+              languageDesc: "Uses the present perfect continuous ('has been leaking... since yesterday evening') accurately to show an ongoing problem that began in the past.",
+              template: "I'm writing to let you know that [problem] has been happening since [start time].",
+              cohesion: "Gives the general problem and start time, setting up the exact spatial location in the next sentence."
+            },
+            {
+              text: "To be more specific, water is leaking from a small crack near the window in my living room.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Exact Location",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Pinpoints the exact location ('a small crack near the window in my living room'), completing all details required by Bullet 1.",
+              phrase: "To be more specific, ...",
+              languageDesc: "The discourse marker 'To be more specific,' acts like a zoom lens, moving smoothly from general ('ceiling') to exact ('crack near the window in my living room').",
+              template: "To be more specific, [exact location or detail].",
+              cohesion: "Helps maintenance bring the right tools and leads into the urgency/damage assessment next."
+            },
+            {
+              text: "I am already able to spot a little bit of damage to the wall and am worried that it could get worse in the near future.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Urgency & Risk Escalation",
+              rubricTag: "Persuasive Context",
+              structureDesc: "Explains why the leak requires immediate attention (visible wall damage that could worsen quickly).",
+              phrase: "I am already able to spot... and am worried that it could get worse...",
+              languageDesc: "Uses 'already' to convey urgency and modal 'could' to express realistic risk.",
+              template: "I am already noticing [early damage] and am worried that it could get worse quickly.",
+              cohesion: "Creates urgency that justifies requesting a same-day maintenance visit in the next sentence."
+            },
+            {
+              text: "Would it be possible for someone from the maintenance office to visit later today to take care of this issue?",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2 (Part A): Urgent Maintenance Request",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Requests an urgent maintenance visit ('later today') in a polite, non-confrontational way.",
+              phrase: "Would it be possible for someone from... to visit later today to take care of...?",
+              languageDesc: "Uses 'for [someone] to [verb]' inside the polite request frame, plus the natural idiom 'take care of this issue'.",
+              template: "Would it be possible for someone from [department] to [action] later today to resolve this issue?",
+              cohesion: "Sets up the conditional follow-up question about arrival time."
+            },
+            {
+              text: "If so, could you let me know what time they will arrive?",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2 (Part B): Specific Arrival Time",
+              rubricTag: "Prompt Bullet 2 Completeness",
+              structureDesc: "Directly fulfills the second part of Bullet 2 by asking for a specific arrival window.",
+              phrase: "If so, could you let me know what time...?",
+              languageDesc: "'If so,' is a crisp two-word cohesive link that avoids repeating the entire previous sentence.",
+              template: "If so, could you let me know what time they will arrive?",
+              cohesion: "Completes Bullet 2 and transitions to what the tenant should do while waiting."
+            },
+            {
+              text: "In the meantime, I would appreciate it if you could tell me what I should do to prevent the damage to the wall from getting worse.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Task 3: Interim Damage Prevention",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Asks for practical instructions to minimize damage until the repair crew arrives.",
+              phrase: "In the meantime, I would appreciate it if you could tell me what I should do to prevent... from...",
+              languageDesc: "'In the meantime,' bridges the gap between now and the repair visit; uses 'prevent [X] from [gerund]'.",
+              template: "In the meantime, I would appreciate it if you could tell me what I should do to prevent [damage] from getting worse.",
+              cohesion: "Connects the waiting period directly to a final motivating detail about protecting the apartment."
+            },
+            {
+              text: "I'm actually a little bit worried that it might eventually ruin the apartment's hardwood floors.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Shared Interest Closing Detail",
+              rubricTag: "Pragmatic Persuasion",
+              structureDesc: "Ends by highlighting a risk to the landlord's property ('hardwood floors'), subtly motivating Ms. Park to prioritize the repair.",
+              phrase: "I'm actually a little bit worried that it might eventually...",
+              languageDesc: "Softens the warning with 'a little bit' and 'might eventually', keeping the tone collaborative rather than alarmist.",
+              template: "I'm also concerned that it might eventually affect [valuable property/asset].",
+              cohesion: "Leaves the property manager with a clear incentive to respond rapidly."
+            }
+          ]
+        },
+        {
+          id: "email-4",
+          shortTitle: "4. Noisy Neighbors",
+          title: "Noisy Neighbors — Lakeside Residences (Ms. Delgado)",
+          timeLimit: "7 Minutes",
+          scenario: "You rent an apartment from Lakeside Residences. For the past three weeks, your upstairs neighbors have been hosting loud gatherings late at night, often continuing past midnight. The noise from music, loud conversations, and footsteps makes it very difficult for you to sleep, especially on weekdays when you have to wake up early for work.",
+          recipient: "Write an email to the property manager, Ms. Delgado. In your email, do the following:",
+          checklist: [
+            "Clearly explain the situation, including how long it has been happening, what kind of noise it is, and how it affects your daily life.",
+            "Describe what you have already done to try to solve the problem on your own.",
+            "Ask what actions the property management can take to address the issue, and what you should do if the problem continues."
+          ],
+          sentences: [
+            {
+              text: "Dear Ms. Delgado,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Formal Salutation",
+              rubricTag: "Tone & Register",
+              structureDesc: "Uses a polite, formal salutation appropriate for a formal residential complaint.",
+              phrase: "Dear Ms. [Last Name],",
+              languageDesc: "'Dear + Title + Surname' sets a serious, formal tone suited to a formal complaint.",
+              template: "Dear Ms./Mr. [Last Name],",
+              cohesion: "Introduces a formal tenant-to-management message."
+            },
+            {
+              text: "My name is Scott Tenorman, and I rent apartment 506 in Lakeside Residences.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Tenant Identification",
+              rubricTag: "Pragmatic Clarity",
+              structureDesc: "Establishes sender identity and unit number immediately so management knows which upstairs unit is involved.",
+              phrase: "My name is [Name], and I rent apartment [Number] in [Building].",
+              languageDesc: "Concise, factual identification clause.",
+              template: "My name is [Name], and I rent apartment [Number] in [Residence Name].",
+              cohesion: "Provides context before stating the complaint."
+            },
+            {
+              text: "I'm writing because my upstairs neighbors have been extremely noisy over the past three weeks.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Problem & Duration",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "States the core complaint and specifies the duration ('over the past three weeks').",
+              phrase: "I'm writing because... have been... over the past three weeks.",
+              languageDesc: "Uses present perfect ('have been... over the past three weeks') to emphasize persistent duration.",
+              template: "I'm writing because [issue] has been occurring over the past [duration].",
+              cohesion: "Introduces the general problem, which the next sentence specifies in detail."
+            },
+            {
+              text: "Almost every night they host loud parties that prevent me from sleeping.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Noise Type & Immediate Impact",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "Specifies the nature of the noise ('loud parties' almost every night) and its immediate disruption ('prevent me from sleeping').",
+              phrase: "Almost every night they... that prevent me from...",
+              languageDesc: "Uses a defining relative clause ('that prevent me from sleeping') to link behavior directly to harm.",
+              template: "Almost every night [cause], which prevents me from [essential activity].",
+              cohesion: "Leads directly into the broader impact on the writer's work life."
+            },
+            {
+              text: "This has a profound effect on my quality of life because my shifts at work begin in the early morning.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part C): Daily Life Impact",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Explains the real-world consequence on daily life and job performance, completing all three elements of Bullet 1.",
+              phrase: "This has a profound effect on my quality of life because...",
+              languageDesc: "'This' refers back to the entire previous sentence (cohesive reference), paired with the strong collocation 'profound effect on my quality of life'.",
+              template: "This has a significant impact on my daily routine because [work/study obligation].",
+              cohesion: "Establishes why the problem is serious enough to require intervention, transitioning to prior self-help attempts."
+            },
+            {
+              text: "I have already tried talking to them about the problem, but they have ignored my requests to keep quiet at night.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2: Prior Self-Resolution Attempt",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Shows that the tenant acted reasonably first by speaking directly to the neighbors, and explains that those efforts failed.",
+              phrase: "I have already tried [gerund]..., but they have ignored...",
+              languageDesc: "Uses 'try + gerund' ('tried talking') for an attempted action that didn't work, contrasted with 'but'.",
+              template: "I have already tried [resolving the issue directly], but [unsuccessful result].",
+              cohesion: "Justifies escalating the issue to property management in the next sentence."
+            },
+            {
+              text: "Would it be possible for you to handle this issue by contacting my neighbors?",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Task 3 (Part A): Request for Management Action",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Asks property management to intervene officially by contacting the noisy tenants.",
+              phrase: "Would it be possible for you to handle this issue by...?",
+              languageDesc: "Uses 'by + gerund' ('by contacting') to suggest a specific, reasonable managerial action.",
+              template: "Would it be possible for you to address this issue by [specific action]?",
+              cohesion: "Follows up with a supportive rationale for why management's warning will work."
+            },
+            {
+              text: "I am sure that if you send an official warning they will change their habits.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Constructive Rationale",
+              rubricTag: "Tone & Diplomacy",
+              structureDesc: "Expresses confidence in management's authority, keeping the tone respectful and solution-focused.",
+              phrase: "I am sure that if you..., they will...",
+              languageDesc: "First conditional ('if you send..., they will change') expresses optimistic expectation.",
+              template: "I am confident that if you [take action], the situation will improve quickly.",
+              cohesion: "Bridges to the final part of Bullet 3: what to do if the problem persists."
+            },
+            {
+              text: "Meanwhile, it would be great if you could let me know what procedures I should follow the next time this occurs.",
+              paragraphBreakAfter: true,
+              checklistIndex: 2,
+              role: "Task 3 (Part B): Contingency Protocol",
+              rubricTag: "Prompt Bullet 3 Completeness",
+              structureDesc: "Asks for clear instructions/procedures in case the noise happens again, completing Bullet 3.",
+              phrase: "Meanwhile, it would be great if you could let me know what procedures I should follow...",
+              languageDesc: "'Meanwhile,' transitions smoothly to future contingencies; 'it would be great if you could...' maintains polite register.",
+              template: "Meanwhile, I would appreciate it if you could let me know what procedures I should follow if this occurs again.",
+              cohesion: "Concludes all action items cleanly before the sign-off."
+            },
+            {
+              text: "Thank you very much, Scott Tenorman",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Polite Sign-Off",
+              rubricTag: "Email Conventions",
+              structureDesc: "Clean, polite closing and full signature.",
+              phrase: "Thank you very much,",
+              languageDesc: "Standard courteous closing.",
+              template: "Thank you very much, [Full Name]",
+              cohesion: "Closes the email professionally."
+            }
+          ]
+        },
+        {
+          id: "email-5",
+          shortTitle: "5. Wrong Package",
+          title: "Wrong Package — TechWorld Customer Service",
+          timeLimit: "7 Minutes",
+          scenario: "You recently ordered a pair of wireless headphones from an online electronics store called TechWorld. The package arrived yesterday, but when you opened it, you found a different, cheaper model than the one you selected on the website. You have not used the headphones yet and still have all the original packaging.",
+          recipient: "Write an email to TechWorld's customer service department. In your email, do the following:",
+          checklist: [
+            "Clearly explain the problem, including what you ordered, what you received, and when the package arrived.",
+            "Ask how they will resolve the issue, and whether there will be any additional cost to you.",
+            "Request a specific timeline for when you can expect a reply and a solution."
+          ],
+          sentences: [
+            {
+              text: "To Whom it May Concern,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Unknown-Recipient Salutation",
+              rubricTag: "Tone & Register",
+              structureDesc: "Uses the standard formal greeting when writing to a general customer service department without a named contact.",
+              phrase: "To Whom It May Concern,",
+              languageDesc: "Classic formal salutation for unnamed corporate departments (or 'Dear Customer Service Team,').",
+              template: "To Whom It May Concern, / Dear Customer Service Team,",
+              cohesion: "Sets a formal consumer-business register."
+            },
+            {
+              text: "I'm writing because of a problem I recently experienced after ordering a pair of wireless headphones from your website.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Purpose & Order Context",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "States the reason for contacting support and identifies the product category and purchase channel.",
+              phrase: "I'm writing because of a problem I recently experienced after ordering...",
+              languageDesc: "Uses 'because of + noun phrase' ('a problem I recently experienced') followed by 'after + gerund'.",
+              template: "I'm writing because of a problem I recently experienced after ordering [item] from your website.",
+              cohesion: "Introduces the issue generally before giving exact model numbers and dates in the next sentence."
+            },
+            {
+              text: "The problem is that while I ordered and paid for a pair of your top of the line WX-2000 headphones, the package I received yesterday contained a pair of cheaper Z2-500 headphones.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Contrast of Ordered vs. Received + Date",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Packs all three factual requirements of Bullet 1 into one crystal-clear sentence: what was ordered, what arrived, and when ('yesterday').",
+              phrase: "The problem is that while I ordered..., the package I received yesterday contained...",
+              languageDesc: "Uses 'while' to create a sharp, logical contrast between expectation (ordered/paid for) and reality (received yesterday).",
+              template: "Specifically, while I ordered and paid for [Item A], the package I received [date] contained [Item B].",
+              cohesion: "Establishes the company's fulfillment error clearly, leading directly into the resolution question."
+            },
+            {
+              text: "Could you let me know how you will take care of this problem?",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2 (Part A): Resolution Inquiry",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Directly asks customer service what steps they will take to fix the order mix-up.",
+              phrase: "Could you let me know how you will take care of...?",
+              languageDesc: "Uses an embedded question ('how you will take care of'—subject before verb, not 'how will you') inside 'Could you let me know'.",
+              template: "Could you let me know how you will resolve this issue?",
+              cohesion: "Pairs immediately with the cost concern in the next sentence."
+            },
+            {
+              text: "Moreover, please let me know if I will be required to pay any fees or costs to get the proper headphones.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2 (Part B): Additional Cost Inquiry",
+              rubricTag: "Prompt Bullet 2 Completeness",
+              structureDesc: "Fulfills the second half of Bullet 2 by asking whether return shipping or exchange fees will be charged.",
+              phrase: "Moreover, please let me know if I will be required to pay any fees or costs...",
+              languageDesc: "Uses 'Moreover,' to add a closely related question and passive voice ('be required to pay') for formal objectivity.",
+              template: "Moreover, please let me know if I will be required to pay any additional fees to receive the correct item.",
+              cohesion: "Transitions naturally to proof that the item is eligible for a hassle-free exchange."
+            },
+            {
+              text: "If it matters, please note that I have not used the headphones, and I have kept the original invoice and packaging.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Return-Eligibility Assurance",
+              rubricTag: "Detail Integration",
+              structureDesc: "Incorporates the prompt's detail about unused condition and original packaging to strengthen the request for a free exchange.",
+              phrase: "If it matters, please note that I have not used..., and I have kept...",
+              languageDesc: "'Please note that...' is a crisp business phrase for highlighting helpful facts; present perfect ('have not used', 'have kept') shows current state.",
+              template: "Please note that the item is unused, and I still have all the original packaging and receipt.",
+              cohesion: "Removes any potential objection from customer service before asking for a timeline."
+            },
+            {
+              text: "It would be really great if you could let me know how long it will take you to reply to this message, and how long it will likely take for you to resolve this problem for me.",
+              paragraphBreakAfter: true,
+              checklistIndex: 2,
+              role: "Task 3: Reply & Resolution Timeline",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Directly addresses both parts of Bullet 3: asking for an expected reply timeframe and a full resolution timeframe.",
+              phrase: "It would be really great if you could let me know how long it will take... and how long it will likely take...",
+              languageDesc: "Uses parallel embedded questions ('how long it will take...') for rhythmic clarity and polite urgency.",
+              template: "I would appreciate it if you could let me know how soon I can expect a reply and how long the exchange process will take.",
+              cohesion: "Wraps up all three prompt tasks cleanly before the sign-off."
+            },
+            {
+              text: "Thanks for your time, Chuck Alderman",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Courteous Sign-Off",
+              rubricTag: "Email Conventions",
+              structureDesc: "Polite, concise closing and sender's full name.",
+              phrase: "Thanks for your time,",
+              languageDesc: "Clean, standard customer-service sign-off.",
+              template: "Thank you for your time and assistance, [Full Name]",
+              cohesion: "Concludes the email professionally."
+            }
+          ]
+        },
+        {
+          id: "email-6",
+          shortTitle: "6. Essay Upload",
+          title: "Essay Submission — Sociology Midterm (Professor Kim)",
+          timeLimit: "7 Minutes",
+          scenario: "You are a student in Professor Kim's sociology class. Last week, you submitted your midterm essay via the class website. Yesterday, you checked your grade and were surprised to see it was much lower than you expected. When you opened the file that was graded, you realized it was an older draft of your essay, not the final version. You still have the correct final version saved on your computer.",
+          recipient: "Write an email to Professor Kim. In your email, do the following:",
+          checklist: [
+            "Clearly explain the problem and how you noticed that the wrong version was graded.",
+            "Ask if you can send the final version and have your grade changed.",
+            "Ask when you can expect a reply."
+          ],
+          sentences: [
+            {
+              text: "Hello Professor Kim,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Academic Salutation",
+              rubricTag: "Tone & Register",
+              structureDesc: "Addresses the instructor respectfully by academic title and surname.",
+              phrase: "Hello Professor [Last Name],",
+              languageDesc: "Standard formal greeting for university faculty.",
+              template: "Hello Professor [Last Name],",
+              cohesion: "Sets a polite, respectful tone appropriate when asking for a grading exception."
+            },
+            {
+              text: "I'm writing because of a problem I experienced when submitting the midterm essay last week.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Purpose & Context",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "Identifies the exact assignment ('midterm essay') and submission timeframe ('last week') right away.",
+              phrase: "I'm writing because of a problem I experienced when [gerund]...",
+              languageDesc: "Uses 'when + gerund' ('when submitting') for concise, natural academic phrasing.",
+              template: "I'm writing because of a technical mistake I made when submitting [assignment] last week.",
+              cohesion: "Introduces the submission issue so the next sentence can explain how the mistake was discovered."
+            },
+            {
+              text: "I was surprised by my low score on the essay, and after I checked your comments I noticed that I accidentally uploaded an old draft and did not submit my final version.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Discovery & Root Cause",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Explains the exact sequence of discovery (seeing the unexpectedly low grade, reading comments, realizing an old draft was uploaded), fulfilling Bullet 1.",
+              phrase: "I was surprised by..., and after I checked... I noticed that I accidentally...",
+              languageDesc: "Uses 'accidentally' to take honest responsibility without making excuses, linking cause and discovery chronologically.",
+              template: "I was surprised by my score, and after reviewing the submitted file, I realized I had accidentally uploaded an earlier draft instead of my final version.",
+              cohesion: "Clarifies that a completed final version exists, setting up the request to submit it next."
+            },
+            {
+              text: "Would it be possible for me to send the final version this week and get a new grade for the assignment?",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2: Request for Re-Submission & Re-Grading",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Directly asks both parts of Bullet 2: permission to send the final file and have the grade updated.",
+              phrase: "Would it be possible for me to... and get a new grade...?",
+              languageDesc: "Pairs two infinitive actions ('send... and get') under one polite modal opener ('Would it be possible for me to...').",
+              template: "Would it be possible for me to send you the final version today and have my grade reconsidered?",
+              cohesion: "States the bold request clearly, which the next sentence immediately softens with humility."
+            },
+            {
+              text: "I know this is an unusual request, but it is very important that I do well in this class, and a poor score on the midterm essay will have a major impact on my final result.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Concession & Stakes Explanation",
+              rubricTag: "Pragmatic Tact",
+              structureDesc: "Acknowledges that asking for a re-grade is an exception ('I know this is an unusual request'), showing respect for course policies while explaining why the midterm matters.",
+              phrase: "I know this is an unusual request, but it is very important that...",
+              languageDesc: "Uses a concession-and-contrast structure ('I know..., but...') to disarm resistance and sound mature.",
+              template: "I realize this is an unusual request, but doing well in this course is very important to me.",
+              cohesion: "Balances the request with humility before asking for a reply timeframe."
+            },
+            {
+              text: "Please let me know when you will let me know if this is acceptable to you.",
+              paragraphBreakAfter: true,
+              checklistIndex: 2,
+              role: "Task 3: Response Timeline Inquiry",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Directly asks when the student can expect an answer (Tip: on test day, avoid repeating 'let me know' twice by saying 'Please let me know when I might expect your response').",
+              phrase: "Please let me know when...",
+              languageDesc: "Directly fulfills the prompt's third bullet point; can be polished further as 'Could you please let me know when I can expect a reply?'",
+              template: "Could you please let me know when I might expect a reply regarding whether this is acceptable?",
+              cohesion: "Completes all three prompt bullets and transitions to the closing."
+            },
+            {
+              text: "Thank you very much, Lisa Paulus",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Polite Sign-Off",
+              rubricTag: "Email Conventions",
+              structureDesc: "Respectful closing and student's full name.",
+              phrase: "Thank you very much,",
+              languageDesc: "Standard polite sign-off.",
+              template: "Thank you very much for your understanding, [Full Name]",
+              cohesion: "Concludes the email cleanly."
+            }
+          ]
+        },
+        {
+          id: "email-7",
+          shortTitle: "7. Group Project",
+          title: "Group Project Absence — Political Science (John Shepherd)",
+          timeLimit: "7 Minutes",
+          scenario: "You are working on a group project in your political science class. Unfortunately, you will not be able to attend the next group meeting because you have an appointment with your dentist at the same time. You are unable to reschedule the appointment because the dentist doesn't have any time available this month.",
+          recipient: "Write an email to John Shepherd, who is also in your group. In your email, do the following:",
+          checklist: [
+            "Clearly explain the problem, including the fact that you cannot change the date of the appointment.",
+            "Ask John to explain the situation to the other members of the group when the meeting takes place.",
+            "Request that John, or another group member, send you a summary of what is discussed at the meeting."
+          ],
+          sentences: [
+            {
+              text: "Hello John,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Peer-Level Salutation",
+              rubricTag: "Register Adaptation",
+              structureDesc: "Uses first name ('Hello John,') because the recipient is a fellow classmate, demonstrating awareness of social register.",
+              phrase: "Hello [First Name],",
+              languageDesc: "Friendly yet respectful peer greeting—neither overly stiff ('Dear Mr. Shepherd') nor sloppy.",
+              template: "Hello [First Name], / Hi [First Name],",
+              cohesion: "Establishes a warm, collaborative peer tone."
+            },
+            {
+              text: "I'm writing to let you know that I will not be able to attend the next meeting of our group.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Notice of Absence",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "Announces the absence upfront so John immediately understands the purpose of the message.",
+              phrase: "I'm writing to let you know that I will not be able to attend...",
+              languageDesc: "'I'm writing to let you know that...' is a smooth, polite notification opener.",
+              template: "I'm writing to let you know that I won't be able to attend [meeting/event].",
+              cohesion: "Sets up the explanation for why the absence cannot be avoided."
+            },
+            {
+              text: "Unfortunately, I was forced to make a last-minute appointment with my dentist to deal with some tooth pain I've been experiencing over the past couple of months.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Urgent Reason",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "Explains the medical/dental reason clearly, showing it is a genuine health issue rather than carelessness.",
+              phrase: "Unfortunately, I was forced to make a last-minute appointment...",
+              languageDesc: "Passive 'was forced to' emphasizes lack of choice, supported by present perfect continuous ('I've been experiencing').",
+              template: "Unfortunately, I had to schedule an urgent appointment with my [doctor/dentist] due to [health issue].",
+              cohesion: "Leads directly into why the appointment cannot be moved."
+            },
+            {
+              text: "The only time the dentist is available to see me is the same time as our group meeting.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part C): Inability to Reschedule",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Explicitly states that no other appointment slot exists, fulfilling the required constraint in Bullet 1.",
+              phrase: "The only time... is the same time as...",
+              languageDesc: "Emphatic noun phrase 'The only time...' leaves zero ambiguity about rescheduling.",
+              template: "The only time available this month conflicts directly with our group meeting, so I am unable to reschedule it.",
+              cohesion: "Completes Bullet 1 and pivots to asking John for help during the meeting."
+            },
+            {
+              text: "Would it be possible for you to explain this to everyone else in the group?",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2: Relaying Explanation to Group",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Directly asks John to inform the other team members about the situation when they meet.",
+              phrase: "Would it be possible for you to explain this to everyone else...?",
+              languageDesc: "Uses 'this' as a clean pronoun referring back to the entire scheduling conflict.",
+              template: "Would it be possible for you to explain my situation to the rest of the group at the meeting?",
+              cohesion: "Follows up with a cooperative offer so teammates feel reassured."
+            },
+            {
+              text: "If they are concerned about my absence, just let them know they can call me at any time.",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Team Accountability Offer",
+              rubricTag: "Collaborative Tone",
+              structureDesc: "Shows commitment to the group project by offering to be reachable by phone if needed.",
+              phrase: "If they are concerned about..., just let them know they can...",
+              languageDesc: "Natural conversational peer phrasing ('just let them know') that reinforces teamwork.",
+              template: "If anyone has questions about my part of the project, please let them know they can reach me anytime.",
+              cohesion: "Transitions smoothly to the second request (getting meeting notes)."
+            },
+            {
+              text: "Additionally, it would be great if you could arrange for someone to send me a quick summary of the discussion that occurs during the meeting.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Task 3: Request for Meeting Summary",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Fulfills Bullet 3 by asking that John or another member send a summary of what was discussed.",
+              phrase: "Additionally, it would be great if you could arrange for someone to send me a quick summary of...",
+              languageDesc: "Uses 'Additionally,' to introduce the second favor and 'arrange for someone to...' to match the prompt's 'John, or another group member' flexibility.",
+              template: "Additionally, it would be great if you or another group member could send me a brief summary of what is discussed.",
+              cohesion: "Connects to a brief practical preference in the next sentence."
+            },
+            {
+              text: "It would be best to do that via e-mail, I think.",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Practical Detail",
+              rubricTag: "Natural Fluency",
+              structureDesc: "Specifies the preferred channel (email) so the summary is easy to save and review.",
+              phrase: "It would be best to do that via e-mail, I think.",
+              languageDesc: "Softens the preference with a trailing hedge (', I think')—very natural in peer communication.",
+              template: "Sending it via email would work best for me.",
+              cohesion: "Completes the body and moves into warm gratitude."
+            },
+            {
+              text: "Thanks for taking the time to help me with this, John. As always, I appreciate your help.",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Warm Peer Gratitude",
+              rubricTag: "Tone & Rapport",
+              structureDesc: "Reinforces friendship and past teamwork before signing off.",
+              phrase: "Thanks for taking the time to help me with this... As always, I appreciate your help.",
+              languageDesc: "Uses direct name address ('..., John') and 'As always,' to convey genuine peer rapport.",
+              template: "Thanks so much for covering for me, [Name]. I really appreciate your help.",
+              cohesion: "Leads directly into the casual-polite sign-off."
+            },
+            {
+              text: "Best wishes, Tim",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Sign-Off",
+              rubricTag: "Email Conventions",
+              structureDesc: "Friendly closing appropriate for a classmate.",
+              phrase: "Best wishes,",
+              languageDesc: "Clean, standard closing.",
+              template: "Best wishes, / Best, [First Name]",
+              cohesion: "Concludes the email."
+            }
+          ]
+        },
+        {
+          id: "email-8",
+          shortTitle: "8. Travel Changes",
+          title: "Travel Changes — Gateway Hotel Florida (Gary Bembridge)",
+          timeLimit: "7 Minutes",
+          scenario: "Two weeks ago, you booked a room at the Gateway Hotel in Florida for a vacation you will take in the spring. Since then, your best friend Sarah has decided to join you on the trip. She has already purchased an airplane ticket, but has not yet reserved her own hotel room. She would like to stay at the same hotel as you.",
+          recipient: "Write an email to Gary Bembridge, the guest services manager at the hotel. In your email, do the following:",
+          checklist: [
+            "Explain that your friend will join your vacation, and that she would like to stay in the hotel as well.",
+            "Request that the room be on the same floor as yours, if possible.",
+            "Thank Gary for taking care of this as soon as possible since you will be arriving in just a few days."
+          ],
+          sentences: [
+            {
+              text: "Hello Mr. Bembridge,",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Hospitality Salutation",
+              rubricTag: "Tone & Register",
+              structureDesc: "Addresses the guest services manager respectfully by title and surname.",
+              phrase: "Hello Mr. [Last Name],",
+              languageDesc: "Polite service-industry greeting.",
+              template: "Hello Mr./Ms. [Last Name],",
+              cohesion: "Sets a courteous customer-to-manager tone."
+            },
+            {
+              text: "I'm writing to let you know that my friend Sarah will be joining me on my upcoming trip to Florida.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part A): Trip Update",
+              rubricTag: "Prompt Bullet 1",
+              structureDesc: "Introduces the change in travel plans and names the friend joining the trip.",
+              phrase: "I'm writing to let you know that... will be joining me on my upcoming trip...",
+              languageDesc: "Uses future continuous ('will be joining') for confirmed travel arrangements.",
+              template: "I'm writing regarding my upcoming reservation at your hotel, as my friend [Name] will now be joining me on the trip.",
+              cohesion: "Sets up the booking need in the next sentence."
+            },
+            {
+              text: "She would like to stay with me at the Gateway Hotel, but hasn't yet booked a room.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Task 1 (Part B): Accommodation Need",
+              rubricTag: "Prompt Bullet 1 Completeness",
+              structureDesc: "Explains that Sarah wants to stay at the Gateway Hotel and still needs a reservation, completing Bullet 1.",
+              phrase: "She would like to stay... at [Hotel], but hasn't yet booked a room.",
+              languageDesc: "Uses 'would like to' for polite desire and 'hasn't yet booked' to show immediate booking opportunity.",
+              template: "She would like to stay at [Hotel Name] as well, though she has not yet reserved a room.",
+              cohesion: "Creates a direct lead-in to asking Mr. Bembridge to arrange the reservation."
+            },
+            {
+              text: "Would it be possible for you to take care of her reservation?",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Action Request: Room Booking",
+              rubricTag: "Pragmatic Initiative",
+              structureDesc: "Politely asks the guest services manager to set up Sarah's booking directly.",
+              phrase: "Would it be possible for you to take care of...?",
+              languageDesc: "Uses the polite modal frame plus 'take care of' (standard hospitality English).",
+              template: "Would it be possible for you to help arrange a room reservation for her?",
+              cohesion: "Leads directly into the specific floor-location preference in Bullet 2."
+            },
+            {
+              text: "If possible, we would like to stay on the same floor.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Task 2: Same-Floor Room Request",
+              rubricTag: "Prompt Bullet 2",
+              structureDesc: "Directly fulfills Bullet 2 by requesting rooms on the same floor while acknowledging hotel availability ('If possible,').",
+              phrase: "If possible, we would like to stay on the same floor.",
+              languageDesc: "Mirroring the prompt's conditional hedge ('If possible,') shows politeness and flexibility.",
+              template: "If possible, we would love to have rooms on the same floor.",
+              cohesion: "Transitions from the room preference to the urgency of the arrival date."
+            },
+            {
+              text: "As you know, I will be arriving in Florida in just a few days, so I hope you can handle Sarah's reservation as soon as possible.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Task 3 (Part A): Timeline Urgency",
+              rubricTag: "Prompt Bullet 3",
+              structureDesc: "Highlights the imminent arrival date ('in just a few days') to justify requesting prompt processing.",
+              phrase: "As you know, I will be arriving... in just a few days, so I hope you can handle... as soon as possible.",
+              languageDesc: "Links shared reservation data ('As you know') with 'so' to explain the urgency cleanly.",
+              template: "Since I will be arriving in just a few days, I would greatly appreciate it if you could confirm this as soon as possible.",
+              cohesion: "Reinforces why quick action helps avoid an inconvenient backup plan in the next sentence."
+            },
+            {
+              text: "If you are unable to find a room for Sarah, she'll have to look around for a nearby hotel, but I hope we can avoid that.",
+              paragraphBreakAfter: true,
+              checklistIndex: null,
+              role: "Constructive Consequence",
+              rubricTag: "Persuasive Framing",
+              structureDesc: "Subtly reminds the manager that quick action keeps a paying customer at the Gateway Hotel rather than losing business to a competitor.",
+              phrase: "If you are unable to..., she'll have to..., but I hope we can avoid that.",
+              languageDesc: "Uses a polite first conditional + 'but I hope we can avoid that' to motivate without sounding demanding.",
+              template: "Otherwise, she will need to book at a nearby hotel, though we would much prefer to stay at your property.",
+              cohesion: "Moves smoothly into the final thank-you required by Bullet 3."
+            },
+            {
+              text: "Thanks for taking the time to help me with this, Gary. Sarah and I are both looking forward to our stay.",
+              paragraphBreakAfter: true,
+              checklistIndex: 2,
+              role: "Task 3 (Part B): Appreciation & Positive Outlook",
+              rubricTag: "Prompt Bullet 3 Completeness",
+              structureDesc: "Thanks Gary warmly for his help and ends on an enthusiastic note about the upcoming stay.",
+              phrase: "Thanks for taking the time to help me with this... looking forward to our stay.",
+              languageDesc: "'Looking forward to + noun/gerund' is the classic positive closing phrase in hospitality and travel emails.",
+              template: "Thank you in advance for taking care of this quickly. We are both looking forward to our stay.",
+              cohesion: "Sets up the closing signature."
+            },
+            {
+              text: "Best wishes, Emma Cruise",
+              paragraphBreakAfter: false,
+              checklistIndex: null,
+              role: "Polite Sign-Off",
+              rubricTag: "Email Conventions",
+              structureDesc: "Warm, polite closing and full name.",
+              phrase: "Best wishes,",
+              languageDesc: "Standard friendly-professional closing.",
+              template: "Best wishes, [Full Name]",
+              cohesion: "Completes the email."
+            }
+          ]
+        }
+      ],
+
+      academic: [
+        {
+          id: "acad-1",
+          shortTitle: "1. Targeted Ads",
+          title: "Ethics of Targeted Advertising — Marketing Class",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Austen",
+            text: "Today, we're discussing the ethics of targeted advertising. Some people argue that online advertising which uses personal information to target specific people is an invasion of privacy. Others argue that it's simply an acceptable way to reach consumers with products and services they're interested in. What's your take? Do you think targeted advertising is ethical, or is it an invasion of privacy?"
+          },
+          students: [
+            {
+              name: "Jessica",
+              text: "I think targeted advertising is an invasion of privacy. Advertisers shouldn't be able to track and use our personal information to sell us products. It's not fair to consumers, and it's a violation of our rights. Instead, advertisers should focus on creating high-quality ads that appeal to a broad audience."
+            },
+            {
+              name: "Mike",
+              text: "I disagree with Jessica. To me, targeted advertising is ethical. It's a more efficient way to reach consumers with products and services that are relevant to their interests. Plus, we can always opt-out of targeted advertising by adjusting our privacy settings. As long as we get a choice, I think targeted advertising can be beneficial."
+            }
+          ],
+          checklist: [
+            "State a clear personal position answering the professor's prompt.",
+            "Engage directly with a classmate's point and extend it with your own idea.",
+            "Support arguments with specific reasoning or real-world logic.",
+            "Address or rebut the opposing classmate's perspective for nuance."
+          ],
+          sentences: [
+            {
+              text: "This is a controversial topic, but I think that targeted advertising isn't an ethical problem and I'm not concerned about it.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Topic Framing + Clear Thesis Statement",
+              rubricTag: "Rubric Move 1: Stance",
+              structureDesc: "Opens by acknowledging the debate ('This is a controversial topic') and immediately states an unmistakable position answering Dr. Austen's question.",
+              phrase: "This is a controversial topic, but I think that...",
+              languageDesc: "A reliable 12-word opening frame that buys thinking time while establishing an immediate, unambiguous stance.",
+              template: "This is a controversial topic, but I firmly believe that [your clear position].",
+              cohesion: "Establishes the thesis that every subsequent sentence will defend."
+            },
+            {
+              text: "I really like Mike's idea that we can just opt-out of targeted advertising if we are worried about it.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Peer Reference (Agreement)",
+              rubricTag: "Rubric Move 2: Peer Engagement",
+              structureDesc: "Explicitly names Mike and paraphrases his core argument in the writer's own words rather than copying verbatim—a key TOEFL Academic Discussion requirement.",
+              phrase: "I really like [Student]'s idea that...",
+              languageDesc: "Uses a noun-clause paraphrase ('Mike's idea that...') to integrate a peer's contribution smoothly into the discussion.",
+              template: "I strongly agree with [Student A]'s point that [paraphrased argument].",
+              cohesion: "Creates a springboard for the writer's own original addition in the very next sentence."
+            },
+            {
+              text: "I'd add that it is extremely easy to do this nowadays, as Internet browsers are very user-friendly.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Original Extension (New Idea)",
+              rubricTag: "Rubric Move 2: Contribution",
+              structureDesc: "Goes beyond agreeing by adding a fresh dimension: modern browser usability makes opting out effortless.",
+              phrase: "I'd add that..., as...",
+              languageDesc: "'I'd add that...' signals to the TOEFL rater that you are contributing new reasoning, supported by causal 'as'.",
+              template: "I'd add that [new point/mechanism], as [supporting reason].",
+              cohesion: "Connects 'user-friendly browsers' to a specific user group in the next sentence."
+            },
+            {
+              text: "Even people that are inexperienced with technology can find the right settings and adjust them.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Supporting Elaboration",
+              rubricTag: "Rubric Move 3: Support",
+              structureDesc: "Strengthens the extension by showing that opting out isn't limited to tech experts—even beginners can protect their privacy.",
+              phrase: "Even people that are... can...",
+              languageDesc: "Uses the emphatic focus word 'Even' to demonstrate wide applicability and strengthen the logic.",
+              template: "Even individuals who [limitation] can easily [positive outcome].",
+              cohesion: "Completes the defense of Mike's side and prepares a pivot to address Jessica's opposing view."
+            },
+            {
+              text: "Jessica raised the relevant point that companies should create advertisements that appeal to a broad audience, but she didn't mention how difficult it is to make advertisements like that.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Concession + Rebuttal Pivot",
+              rubricTag: "Rubric Move 4: Counterargument",
+              structureDesc: "Demonstrates high-level academic synthesis: politely validates Jessica's idea first, then exposes its hidden flaw.",
+              phrase: "[Student] raised the relevant point that..., but she didn't mention...",
+              languageDesc: "One of the highest-scoring discourse templates in TOEFL writing—combines respectful concession with analytical critique.",
+              template: "[Student B] raised the relevant point that [opposing idea], but he/she didn't mention [overlooked flaw/consequence].",
+              cohesion: "Introduces 'how difficult it is', which the final two sentences explain with economic reasoning."
+            },
+            {
+              text: "Society is more diverse than ever before, so it is almost impossible to create messages that everyone finds attractive.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Causal Reasoning (Societal Context)",
+              rubricTag: "Rubric Move 3: Support",
+              structureDesc: "Explains *why* broad ads fail today: modern consumer diversity makes one-size-fits-all marketing ineffective.",
+              phrase: "...is more diverse than ever before, so it is almost impossible to...",
+              languageDesc: "Comparative structure ('more... than ever before') paired with 'so' to build an airtight cause-and-effect chain.",
+              template: "[Context] is more [adjective] than ever before, so it is nearly impossible to [unrealistic alternative].",
+              cohesion: "Leads into the ultimate economic consequence for small businesses in the closing sentence."
+            },
+            {
+              text: "Small companies without large advertising and research budgets might go out of business if they are prevented from using cheap and effective targeted advertising.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Consequence & Closing Synthesis",
+              rubricTag: "Rubric Move 3: Depth",
+              structureDesc: "Concludes with a strong real-world economic stake: banning targeted ads would hurt small businesses disproportionately.",
+              phrase: "[Group] might [negative consequence] if they are prevented from...",
+              languageDesc: "Uses passive conditional ('if they are prevented from + gerund') to end the post on a persuasive, analytical note.",
+              template: "[Vulnerable group] could suffer serious setbacks if they are prevented from using [tool/policy].",
+              cohesion: "Ties the entire argument back to why targeted advertising is practical and ethical."
+            }
+          ]
+        },
+        {
+          id: "acad-2",
+          shortTitle: "2. Social Media",
+          title: "Impact of Social Media on Society — Social Studies",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Lethem",
+            text: "Today, we're going to discuss the impact of social media on society. On one hand, social media platforms like Facebook, Twitter, and Instagram have connected people from all over the world. However, there are concerns about the negative effects of social media, such as the spread of misinformation, the rise of cyberbullying, and addiction to social media use. What do you think? Does social media cause more harm than good?"
+          },
+          students: [
+            {
+              name: "Sarah",
+              text: "I think that social media has caused more harm than good. While it's true that social media platforms have connected people in unprecedented ways, they have also caused real harm to individuals and societies. Additionally, when people spend too much time on social media platforms, they could suffer from mental health problems such as anxiety and depression."
+            },
+            {
+              name: "Mark",
+              text: "I think that social media has mostly improved society. For instance, it has given a voice to people that previously were ignored. Moreover, it has provided platforms for political activism that has led to positive change. And, of course, social media has made it easy for everyone to stay connected to family and friends who are far away."
+            }
+          ],
+          checklist: [
+            "State a clear personal position answering Dr. Lethem's question.",
+            "Engage with Mark's argument and extend it in your own words.",
+            "Provide concrete examples or real-world mechanisms.",
+            "Address Sarah's mental-health counterargument with nuance."
+          ],
+          sentences: [
+            {
+              text: "In my opinion, social media is incredibly beneficial.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Direct Thesis Statement",
+              rubricTag: "Rubric Move 1: Stance",
+              structureDesc: "Starts with a bold, unmistakable answer to the professor's question ('Does social media cause more harm than good?').",
+              phrase: "In my opinion, [topic] is incredibly beneficial.",
+              languageDesc: "Short, punchy opener that leaves zero doubt about the writer's side.",
+              template: "In my opinion, [subject] is overwhelmingly beneficial for modern society.",
+              cohesion: "Establishes the main claim immediately before connecting to Mark's post."
+            },
+            {
+              text: "I strongly agree with Mark's idea that social media gives a voice to people that society used to ignore.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Peer Alignment & Paraphrase",
+              rubricTag: "Rubric Move 2: Peer Engagement",
+              structureDesc: "Credits Mark and restates his idea using fresh phrasing ('that society used to ignore' instead of Mark's 'previously were ignored').",
+              phrase: "I strongly agree with [Student]'s idea that...",
+              languageDesc: "Demonstrates lexical paraphrasing skill—crucial for avoiding word-for-word repetition from the prompt.",
+              template: "I strongly agree with [Student]'s point that [paraphrased idea].",
+              cohesion: "Prepares the reader for the writer's original explanation of *why* traditional media excluded everyday voices."
+            },
+            {
+              text: "I'd add that it is almost impossible for most people to get their messages on television or in print media because those are controlled by companies and wealthy individuals.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Original Extension (Contrast with Legacy Media)",
+              rubricTag: "Rubric Move 2: Contribution",
+              structureDesc: "Adds genuine analytical depth by comparing social media's open access against corporate-owned traditional media.",
+              phrase: "I'd add that it is almost impossible for... because those are controlled by...",
+              languageDesc: "Uses 'it is almost impossible for [group] to [verb]' + 'because' to contrast gatekept media with open networks.",
+              template: "I'd add that traditional alternatives are often inaccessible to ordinary people because [structural barrier].",
+              cohesion: "Completes the defense of free expression and shifts smoothly to rebutting Sarah."
+            },
+            {
+              text: "Sarah raised the relevant point that social media causes mental health problems in some young people, but she didn't mention that social media can also help us to cope with and recover from such problems.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Nuanced Rebuttal of Opposing Peer",
+              rubricTag: "Rubric Move 4: Counterargument",
+              structureDesc: "Turns Sarah's strongest objection (mental health) into an advantage by showing the opposite side of the same coin.",
+              phrase: "[Student] raised the relevant point that..., but she didn't mention that [topic] can also...",
+              languageDesc: "Parallel verb pair ('cope with and recover from') elevates academic vocabulary and rhythm.",
+              template: "[Student B] raised the relevant point that [harm], but he/she didn't mention that [same tool] can also help people overcome that exact challenge.",
+              cohesion: "Sets up a concrete example of online mental-health support in the next sentence."
+            },
+            {
+              text: "For example, there are a lot of support groups on communities like Facebook where people can talk about their struggles and get advice from people going through similar experiences.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Concrete Real-World Illustration",
+              rubricTag: "Rubric Move 3: Example",
+              structureDesc: "Provides a specific, relatable example (online support communities) that proves the rebuttal isn't just theoretical.",
+              phrase: "For example, there are... where people can... and get advice from...",
+              languageDesc: "Uses relative adverb 'where' to describe the function of online communities clearly.",
+              template: "For example, there are numerous online communities where individuals can share their struggles and receive advice from peers facing similar challenges.",
+              cohesion: "Connects the concrete example to a concluding reinforcement sentence."
+            },
+            {
+              text: "Many people have mentioned that such groups are critically important to their lives.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Impact Reinforcement & Closure",
+              rubricTag: "Rubric Move 3: Synthesis",
+              structureDesc: "Wraps up the example by emphasizing its real human value, bringing the post to a decisive close.",
+              phrase: "Many people have mentioned that such groups are critically important to...",
+              languageDesc: "Cohesive determiner 'such groups' links back to the previous sentence; 'critically important' adds strong emphasis.",
+              template: "For many individuals, access to such resources is critically important to their well-being.",
+              cohesion: "Closes the argument cleanly, reinforcing the opening thesis."
+            }
+          ]
+        },
+        {
+          id: "acad-3",
+          shortTitle: "3. School Grading",
+          title: "Grading Students — Education Class (Dr. Fallis)",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Fallis",
+            text: "In class today, we're going to talk about grading students. Before you come to class, I want you to think about whether grades are beneficial. On one hand, they provide a way to measure students' progress. On the other hand, some argue that grades are too focused on performance and don't provide an accurate picture of a student's overall academic abilities. If you had to choose, would you say that students should be given grades or not? Why?"
+          },
+          students: [
+            {
+              name: "Lila",
+              text: "I think that students should not be given grades. Grades create a needlessly competitive environment and can make students feel like they are only valued for their academic performance. Instead of giving specific grades, teachers should provide personal feedback that helps students understand what they need to improve."
+            },
+            {
+              name: "Jake",
+              text: "I believe that grades are the only way for students to understand how well they are doing and the only way to motivate them to work harder. Without grades, there would be no way to measure their progress or to identify areas where they need to improve."
+            }
+          ],
+          checklist: [
+            "Take a clear side on whether students should be graded.",
+            "Acknowledge a classmate's perspective while establishing your own.",
+            "Develop a logical chain of cause and effect.",
+            "Include a specific contrast or concrete student example."
+          ],
+          sentences: [
+            {
+              text: "While I appreciate Lila's point of view, I believe that children should be given grades on a regular basis.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Concessive Opener + Clear Thesis",
+              rubricTag: "Rubric Move 1 & 2",
+              structureDesc: "Demonstrates how to engage with a peer right in Sentence 1: politely acknowledges Lila's view before declaring the opposite stance.",
+              phrase: "While I appreciate [Student]'s point of view, I believe that...",
+              languageDesc: "'While I appreciate...' is an effortless, high-scoring academic transition that shows critical engagement from the very first word.",
+              template: "While I appreciate [Student]'s point of view, I strongly believe that [your thesis].",
+              cohesion: "Sets up a focused defense of regular grading."
+            },
+            {
+              text: "Even young kids want to improve academically, and grades help them to do so.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Core Claim / Mechanism",
+              rubricTag: "Rubric Move 3: Support",
+              structureDesc: "Introduces the central mechanism: students have an intrinsic desire to improve, and grades act as the tool that guides improvement.",
+              phrase: "Even young kids want to..., and [subject] helps them to do so.",
+              languageDesc: "Uses 'to do so' as a clean pro-verb phrase to avoid repeating 'improve academically'.",
+              template: "Most students genuinely want to improve, and [mechanism] gives them the clarity to do so.",
+              cohesion: "Leads into why students care about skill development in the next sentence."
+            },
+            {
+              text: "Remember that students are aware that they must develop strong academic skills if they want to achieve their goals in life.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Underlying Motivation Premise",
+              rubricTag: "Rubric Move 3: Reasoning",
+              structureDesc: "Connects classroom performance to long-term life goals, adding maturity to the argument.",
+              phrase: "Remember that [group] are aware that they must... if they want to...",
+              languageDesc: "'Remember that...' addresses the discussion board audience directly like a real seminar participant.",
+              template: "Remember that students understand they must build strong skills if they hope to achieve their future goals.",
+              cohesion: "Explains *why* students need feedback signals, which the next sentence connects directly to grades."
+            },
+            {
+              text: "Grades indicate the current level of their skills and tell them whether or not they should change how they approach their studies.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Diagnostic Function of Grades",
+              rubricTag: "Rubric Move 3: Elaboration",
+              structureDesc: "Defines grades as a diagnostic compass rather than a punishment—showing students when to adjust study habits.",
+              phrase: "[Subject] indicates... and tells them whether or not they should...",
+              languageDesc: "Uses 'whether or not' + embedded clause ('how they approach their studies') for sophisticated sentence structure.",
+              template: "[Tool] indicates their current progress and signals whether they need to adjust their approach.",
+              cohesion: "Prepares a concrete illustration comparing two school subjects."
+            },
+            {
+              text: "For instance, a student who has received a fantastic grade in math and a poor grade in science will know to spend more of his free time studying science.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Concrete Scenario Illustration",
+              rubricTag: "Rubric Move 3: Example",
+              structureDesc: "Makes the abstract argument tangible with a vivid, realistic student scenario (strong math grade vs. weak science grade).",
+              phrase: "For instance, a student who has received... will know to...",
+              languageDesc: "Uses a restrictive relative clause ('who has received...') to build a clear hypothetical case study.",
+              template: "For instance, a student who excels in one subject but receives a low grade in another immediately knows where to focus extra effort.",
+              cohesion: "Sets up a direct 'In contrast' comparison in the closing sentence."
+            },
+            {
+              text: "In contrast, a student who hasn't gotten any grades will have no idea what to focus on.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Contrasting Counterfactual Closure",
+              rubricTag: "Rubric Move 4: Contrast",
+              structureDesc: "Uses a sharp 'In contrast,' closing sentence to show what happens without grades—leaving the reader with an unmistakable conclusion.",
+              phrase: "In contrast, a student who hasn't... will have no idea what to...",
+              languageDesc: "'In contrast,' creates structural symmetry with the previous sentence, doubling the persuasive punch.",
+              template: "In contrast, without clear benchmarks, students may struggle to identify which areas require improvement.",
+              cohesion: "Completes the logical loop back to the opening thesis."
+            }
+          ]
+        },
+        {
+          id: "acad-4",
+          shortTitle: "4. Junk Food Tax",
+          title: "Taxing Unhealthy Products — Political Science (Dr. Munro)",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Munro",
+            text: "Today we're going to discuss whether the government should tax unhealthy products, such as sugary drinks and junk food. On one hand, taxing these products could discourage people from consuming them and reduce health problems. On the other hand, some argue that such taxes unfairly target lower-income families who may rely on these products as affordable sources of food. If you had to choose, would you support or oppose taxing unhealthy products? Why?"
+          },
+          students: [
+            {
+              name: "Sam",
+              text: "I support the idea of taxing unhealthy products. These products are often high in sugar, salt, and fat, which can lead to serious health problems such as obesity, diabetes, and heart disease. Moreover, the revenue generated can be used to fund advertising campaigns that promote healthy eating habits."
+            },
+            {
+              name: "Tanya",
+              text: "I believe that such taxes are unfair to families that don't have a lot of money. Wealthy people will not care about the taxes and their habits won't change. Additionally, when prices go up, people usually try to save money by purchasing lower-quality products that are cheaper to begin with."
+            }
+          ],
+          checklist: [
+            "Clearly state whether you support or oppose taxing unhealthy products.",
+            "Engage with a classmate's point and expand the discussion.",
+            "Provide logical reasoning or evidence to back up your stance.",
+            "Propose a constructive alternative or address the opposing view."
+          ],
+          sentences: [
+            {
+              text: "While both Sam and Tanya raised some relevant points, I share Tanya's opinion that the government probably shouldn't tax unhealthy products.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Balanced Synthesis + Stance",
+              rubricTag: "Rubric Move 1 & 2",
+              structureDesc: "Acknowledges both classmates in one sweep before aligning with Tanya against the tax.",
+              phrase: "While both [A] and [B] raised some relevant points, I share [B]'s opinion that...",
+              languageDesc: "A diplomatic seminar opener that shows you read the entire discussion thread carefully.",
+              template: "While both [Student A] and [Student B] raised valid points, I share [Student B]'s view that [thesis].",
+              cohesion: "Establishes the anti-tax stance before introducing a fresh health perspective."
+            },
+            {
+              text: "Remember that our health depends on a lot of factors, so focusing entirely on our diets is counterproductive.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "New Angle (Holistic Health)",
+              rubricTag: "Rubric Move 2: New Idea",
+              structureDesc: "Adds an original point that neither Sam nor Tanya mentioned: diet is only one piece of public health, so single-issue taxes miss the bigger picture.",
+              phrase: "Remember that... depends on a lot of factors, so focusing entirely on... is counterproductive.",
+              languageDesc: "Strong academic vocabulary ('counterproductive') paired with a clean cause-effect conjunction ('so').",
+              template: "Remember that [outcome] depends on multiple factors, so focusing exclusively on [single measure] is counterproductive.",
+              cohesion: "Prepares the reader for the specific second factor (exercise) in the next sentence."
+            },
+            {
+              text: "The food we eat certainly impacts our health, but so does the amount of exercise we get.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Balanced Comparison",
+              rubricTag: "Rubric Move 3: Reasoning",
+              structureDesc: "Concedes that diet matters ('certainly impacts') while introducing physical activity as an equally crucial variable.",
+              phrase: "...certainly impacts..., but so does...",
+              languageDesc: "Uses inversion ('but so does the amount of exercise we get')—an advanced grammatical structure that boosts language scores.",
+              template: "[Factor A] certainly influences [outcome], but so does [Factor B].",
+              cohesion: "Connects exercise directly to healthcare costs in the next sentence."
+            },
+            {
+              text: "Even if we eat junk food all the time, we can avoid burdening the health care system by exercising on a regular basis.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Counter-Mechanism Argument",
+              rubricTag: "Rubric Move 3: Support",
+              structureDesc: "Challenges the assumption that junk food automatically creates public healthcare costs if people stay active.",
+              phrase: "Even if we..., we can avoid [gerund] by [gerund].",
+              languageDesc: "Uses 'Even if' + 'avoid + gerund' ('avoid burdening') + 'by + gerund' ('by exercising') in a tight, high-scoring sentence.",
+              template: "Even when individuals [habit], they can minimize negative outcomes by [healthy habit].",
+              cohesion: "Leads to a fairness conclusion ('Therefore,') in the next sentence."
+            },
+            {
+              text: "Therefore, I don't think it is fair to punish people just for what they eat.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Logical Conclusion on Fairness",
+              rubricTag: "Rubric Move 3: Synthesis",
+              structureDesc: "Draws a direct moral and policy conclusion from the preceding logic: taxing food unfairly penalizes consumers.",
+              phrase: "Therefore, I don't think it is fair to...",
+              languageDesc: "'Therefore,' signals a logical deduction; 'punish people just for what they eat' frames the tax persuasively.",
+              template: "Therefore, it is unfair to penalize consumers solely for [choice].",
+              cohesion: "Sets up a constructive policy alternative in the closing sentence."
+            },
+            {
+              text: "Instead, the government should focus on educating people about healthy habits in general.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Constructive Policy Alternative",
+              rubricTag: "Rubric Move 4: Solution",
+              structureDesc: "Ends on a constructive note by proposing education rather than taxation—a great way to close a policy discussion.",
+              phrase: "Instead, the government should focus on [gerund]...",
+              languageDesc: "'Instead,' creates an immediate pivot from critique to solution.",
+              template: "Instead, policymakers should focus on educating the public about [broader solution].",
+              cohesion: "Leaves the discussion board with a clear, actionable takeaway."
+            }
+          ]
+        },
+        {
+          id: "acad-5",
+          shortTitle: "5. AI & Society",
+          title: "Artificial Intelligence — Computer Science (Dr. Infantino)",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Infantino",
+            text: "A story about artificial intelligence is in the news almost every day. And, of course, companies are spending an enormous amount of money to develop new technologies related to AI. Before next class, I want you to consider the following question: Is AI a dangerous technology that, overall, will be harmful to society, or is it a powerful tool that will improve the lives of people?"
+          },
+          students: [
+            {
+              name: "Megan",
+              text: "Personally, I think AI is a threat. As AI advances, many jobs may become automated, leaving people without work. That will certainly increase income inequality. Additionally, there's the risk that AI systems could be programmed with biases or used to discriminate against certain groups."
+            },
+            {
+              name: "David",
+              text: "I disagree with Megan. I'm of the opinion that AI has the potential to solve many of the world's problems, from climate change to disease. Additionally, AI can help us make better decisions by analyzing vast amounts of data and identifying patterns that humans may miss."
+            }
+          ],
+          checklist: [
+            "Take a clear stance on whether AI will help or harm society.",
+            "Reference a classmate and expand with your own domain/example.",
+            "Support your claim with concrete evidence or statistics.",
+            "End with a broader principle or perspective on technological progress."
+          ],
+          sentences: [
+            {
+              text: "While I can understand both points of view, I think that AI is mostly helpful and will improve our lives over time.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Balanced Concession + Clear Stance",
+              rubricTag: "Rubric Move 1: Stance",
+              structureDesc: "Acknowledges the validity of both Megan's and David's arguments before siding clearly with AI's positive potential.",
+              phrase: "While I can understand both points of view, I think that...",
+              languageDesc: "A clean, adaptable opener that works on virtually any two-sided TOEFL discussion prompt.",
+              template: "While I can understand both points of view, I believe that [your clear position].",
+              cohesion: "Establishes the thesis before aligning with David."
+            },
+            {
+              text: "Like David, I'm really confident that AI will help us deal with many serious problems currently affecting society.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Peer Alignment",
+              rubricTag: "Rubric Move 2: Peer Engagement",
+              structureDesc: "Connects explicitly to David's post ('Like David,') while paraphrasing his problem-solving theme.",
+              phrase: "Like [Student], I'm really confident that...",
+              languageDesc: "'Like [Name],' is a fast, natural way to link your post to a classmate without wasting precious seconds.",
+              template: "Like [Student], I am confident that [subject] will help address major challenges facing society today.",
+              cohesion: "Introduces 'serious problems', which the next sentence narrows to a brand-new example (road safety)."
+            },
+            {
+              text: "It has already been used to make driving safer and reduce car accidents, so we currently have some proof that AI is helping people around the world.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Original Domain Contribution (Transportation Safety)",
+              rubricTag: "Rubric Move 2: New Idea",
+              structureDesc: "Shifts the focus from David's abstract examples (climate/disease) to a concrete, present-day application: autonomous driving safety.",
+              phrase: "It has already been used to..., so we currently have some proof that...",
+              languageDesc: "Uses present perfect passive ('has already been used') to show AI is helping *now*, not just in the distant future.",
+              template: "[Technology] has already been used to [concrete benefit], providing clear evidence that it improves daily life.",
+              cohesion: "Sets up specific statistical evidence in the next sentence."
+            },
+            {
+              text: "According to statistics I read last week, self-driving cars get in accidents 80% less frequently than cars driven by humans.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Specific Evidence / Data Support",
+              rubricTag: "Rubric Move 3: Evidence",
+              structureDesc: "Backs up the driving-safety claim with a concrete comparison and percentage—TOEFL raters reward specific illustrative details.",
+              phrase: "According to statistics I read last week, ... 80% less frequently than...",
+              languageDesc: "'According to...' attributes evidence smoothly; comparative adverb 'less frequently than' is grammatically crisp.",
+              template: "According to recent studies, [innovation] reduces [problem] significantly compared to traditional methods.",
+              cohesion: "Connects the data point to a brief evaluative reaction in the next sentence."
+            },
+            {
+              text: "That seems like an incredible advantage to me.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Evaluative Commentary",
+              rubricTag: "Rubric Move 3: Voice",
+              structureDesc: "Interprets the statistic in the writer's own voice so the data doesn't just sit alone without commentary.",
+              phrase: "That seems like an incredible advantage to me.",
+              languageDesc: "Uses 'That' to refer back to the 80% reduction, adding natural conversational flow.",
+              template: "That represents a tremendous advantage for public safety.",
+              cohesion: "Transitions from specific evidence to a broad closing principle."
+            },
+            {
+              text: "Remember that new technologies are always scary at first, but we shouldn't let our fears prevent us from making progress.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Philosophical Closing Principle",
+              rubricTag: "Rubric Move 4: Synthesis",
+              structureDesc: "Addresses Megan's fear-based warnings indirectly by placing AI in historical context: new tools always feel intimidating before they improve society.",
+              phrase: "Remember that... are always..., but we shouldn't let... prevent us from...",
+              languageDesc: "Uses 'prevent [someone] from + gerund' ('prevent us from making progress') to end on an inspiring, memorable note.",
+              template: "Remember that major innovations often feel intimidating at first, but we shouldn't let fear prevent us from making progress.",
+              cohesion: "Closes the post with a universal takeaway that reinforces the thesis."
+            }
+          ]
+        },
+        {
+          id: "acad-6",
+          shortTitle: "6. Longevity",
+          title: "Increasing Life Expectancy — Social Studies (Dr. Baart)",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Baart",
+            text: "Life expectancies are increasing all over the world nowadays. This has been attributed to things like advances in medical technology, improvements in government services and even changes in lifestyle habits. Before our next class, I want you to consider the following question: What factor do you think has contributed the most to the increase in life expectancy?"
+          },
+          students: [
+            {
+              name: "Lisa",
+              text: "I think the main reason why people are living longer nowadays is recent advances in medical technology. Modern medicine has enabled us to better treat and manage chronic illnesses, and there have been major breakthroughs in areas such as cancer treatment and organ transplantation."
+            },
+            {
+              name: "John",
+              text: "While medical technology has certainly played a role, I think improvements in government services have been just as important. We now have access to clean drinking water, sanitation systems, and free vaccines. Additionally, public health campaigns have helped educate people about healthy habits such as exercise and healthy eating."
+            }
+          ],
+          checklist: [
+            "Identify the single factor you believe contributed most to longevity.",
+            "Add an original mechanism (telemedicine/remote care) beyond Lisa's points.",
+            "Address John's point about public health campaigns directly.",
+            "Support your rebuttal with a concrete modern-day comparison."
+          ],
+          sentences: [
+            {
+              text: "In my opinion, new scientific discoveries are the main reason we live longer nowadays.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Direct Answer to Prompt Question",
+              rubricTag: "Rubric Move 1: Stance",
+              structureDesc: "Answers Dr. Baart's 'What factor contributed the most?' question immediately and paraphrases 'medical technology' as 'new scientific discoveries'.",
+              phrase: "In my opinion, [factor] are the main reason we...",
+              languageDesc: "Paraphrases prompt vocabulary immediately to show lexical range.",
+              template: "In my opinion, [primary factor] is the main reason why [trend] has occurred.",
+              cohesion: "Establishes the main factor before expanding how those discoveries reach patients."
+            },
+            {
+              text: "New technology also makes it a lot easier for doctors to deliver those treatments.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Original Extension (Delivery of Care)",
+              rubricTag: "Rubric Move 2: New Idea",
+              structureDesc: "Adds a fresh dimension beyond Lisa's focus on surgeries/drugs: technology also improves *access* and *delivery* of healthcare.",
+              phrase: "New technology also makes it a lot easier for [group] to...",
+              languageDesc: "Uses 'make it + comparative adjective + for [someone] to [verb]'—an essential academic sentence pattern.",
+              template: "Modern technology also makes it much easier for professionals to deliver essential services.",
+              cohesion: "Sets up a concrete example of remote healthcare in the next sentence."
+            },
+            {
+              text: "In many cases, doctors can assist patients over the Internet, even from miles away.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Specific Mechanism (Telemedicine)",
+              rubricTag: "Rubric Move 3: Example",
+              structureDesc: "Illustrates treatment delivery with telemedicine ('assist patients over the Internet'), showing real-world awareness.",
+              phrase: "In many cases, ... can..., even from miles away.",
+              languageDesc: "'In many cases,' softens generalizations appropriately for academic writing.",
+              template: "In many cases, specialists can assist patients remotely, even across great distances.",
+              cohesion: "Introduces a temporal contrast ('wasn't possible when my parents were young') next."
+            },
+            {
+              text: "That wasn't possible when my parents were young. Back then, the average life expectancy was much lower than it is now.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Historical Contrast",
+              rubricTag: "Rubric Move 3: Support",
+              structureDesc: "Uses a quick generational comparison ('when my parents were young' vs. 'now') to prove the correlation between medical tech and rising lifespans.",
+              phrase: "That wasn't possible when... Back then, ... was much lower than it is now.",
+              languageDesc: "'Back then,' is a crisp, natural time-shift transition linking past and present.",
+              template: "That wasn't possible a generation ago, when average outcomes were significantly lower than they are today.",
+              cohesion: "Completes the defense of medical technology and pivots to refute John's argument."
+            },
+            {
+              text: "It's certainly true that public campaigns about healthy eating and exercise have improved our lives, but people actually have less healthy diets and get less exercise than they did in the past.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Concession + Empirical Rebuttal of John",
+              rubricTag: "Rubric Move 4: Counterargument",
+              structureDesc: "Directly challenges John's point about public health campaigns by pointing out a paradox: modern diets and exercise habits are actually *worse*, yet lifespans still rose.",
+              phrase: "It's certainly true that..., but people actually...",
+              languageDesc: "'It's certainly true that..., but...' is a textbook academic concession frame that sounds thoughtful and analytical.",
+              template: "It's certainly true that [opposing factor] has had some positive effects, but in reality [contradictory trend].",
+              cohesion: "Leads directly into a two-word contrast ('Despite that,') in the next sentence."
+            },
+            {
+              text: "Despite that, they still live longer lives.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Logical Pivot",
+              rubricTag: "Cohesion & Logic",
+              structureDesc: "Highlights the logical proof: if lifestyle habits got worse while lifespans grew longer, medical science—not lifestyle campaigns—must be the primary driver.",
+              phrase: "Despite that, they still...",
+              languageDesc: "Short, punchy contrast sentence that makes complex causal logic crystal clear to the reader.",
+              template: "Despite that decline, overall outcomes have continued to improve.",
+              cohesion: "Sets up a final concrete example involving schoolchildren."
+            },
+            {
+              text: "For example, although children are less likely to have physical education classes or play outside nowadays, they still suffer from fewer diseases than in the past.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Concrete Closing Illustration",
+              rubricTag: "Rubric Move 3: Example",
+              structureDesc: "Closes with a sharp real-world illustration (less outdoor play today, yet far fewer childhood diseases thanks to medical science).",
+              phrase: "For example, although... are less likely to..., they still suffer from fewer...",
+              languageDesc: "Combines 'For example,' + 'although' concession clause in one tightly structured closing sentence.",
+              template: "For example, although young people today face [modern lifestyle issue], they still experience far fewer [health problems] than previous generations.",
+              cohesion: "Proves the thesis decisively and concludes the post."
+            }
+          ]
+        },
+        {
+          id: "acad-7",
+          shortTitle: "7. Uni Spending",
+          title: "University Spending: Libraries vs. Sports — Public Admin",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Le Guin",
+            text: "Funding for education is a really hot topic nowadays, so today we're going to talk about how universities use their limited resources. In the discussion board please respond to the following question: Should universities prioritize funding academic facilities like libraries, or is it okay to spend just as much money on sports and athletic programs?"
+          },
+          students: [
+            {
+              name: "Rachel",
+              text: "I think universities should prioritize funding for libraries. Libraries are essential for academic research, and they provide students with access to information and resources. Investing in libraries can also help attract and retain the most talented professors, which can ultimately benefit the university as a whole."
+            },
+            {
+              name: "Mike",
+              text: "While I agree that libraries are important, I think that sports programs should also be a priority for universities. Sports can bring the campus community together, even if that just means they attend sports and cheer for their favorite athletes. Additionally, successful sports programs can generate revenue for the university."
+            }
+          ],
+          checklist: [
+            "Clearly state whether universities should prioritize libraries or sports.",
+            "Extend Rachel's point by adding a new beneficiary (student recruitment).",
+            "Explain how that benefit improves the campus learning environment.",
+            "Rebut Mike's campus-community argument with a cost-effective alternative."
+          ],
+          sentences: [
+            {
+              text: "In my opinion, universities should spend more money on academic facilities.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Direct Thesis Statement",
+              rubricTag: "Rubric Move 1: Stance",
+              structureDesc: "Answers Dr. Le Guin's question directly and unambiguously in the first sentence.",
+              phrase: "In my opinion, [institutions] should spend more money on...",
+              languageDesc: "Clear modal recommendation ('should spend') that sets up the entire argument.",
+              template: "In my opinion, universities should prioritize funding for academic facilities.",
+              cohesion: "Establishes the core stance before adding a fresh argument."
+            },
+            {
+              text: "I'm convinced that they also help schools recruit the best possible students, which improves their whole academic environment.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Original Extension (Student Recruitment)",
+              rubricTag: "Rubric Move 2: New Idea",
+              structureDesc: "Builds cleverly on Rachel's post: Rachel noted that libraries attract top *professors*, so the writer adds ('also') that they attract top *students* too.",
+              phrase: "I'm convinced that they also help... recruit..., which improves...",
+              languageDesc: "Uses 'also' to link implicitly to Rachel's faculty point and a non-defining ', which' clause to state the broader impact.",
+              template: "I'm convinced that strong academic resources also help institutions attract top students, which elevates the entire learning environment.",
+              cohesion: "Introduces 'academic environment', which the next sentence explains from a student's daily perspective."
+            },
+            {
+              text: "Everyone enjoys classes a lot when their classmates are intelligent and devoted to their studies, so this seems like an obvious choice to make.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Classroom Impact & Evaluation",
+              rubricTag: "Rubric Move 3: Reasoning",
+              structureDesc: "Explains why recruiting motivated peers benefits every student in class, making academic investment an easy decision.",
+              phrase: "Everyone enjoys... when..., so this seems like an obvious choice to make.",
+              languageDesc: "Connects classroom experience directly to policy choice with 'so'.",
+              template: "Every student benefits when their peers are engaged and motivated, making this investment an obvious priority.",
+              cohesion: "Completes the positive case for libraries and pivots directly to rebutting Mike."
+            },
+            {
+              text: "Mike raised the relevant point that athletic events bring people close together, but he didn't mention that there are other ways to do that which are much more affordable.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Concession + Cost-Efficiency Rebuttal",
+              rubricTag: "Rubric Move 4: Counterargument",
+              structureDesc: "Validates Mike's goal (campus unity) while questioning his expensive method (stadiums/athletics).",
+              phrase: "[Student] raised the relevant point that..., but he didn't mention that there are other ways to do that which are much more affordable.",
+              languageDesc: "Separates the *goal* (bringing people together) from the *method*—a sharp critical-thinking move in TOEFL writing.",
+              template: "[Student B] raised the relevant point that [goal], but he/she didn't mention that there are far more cost-effective ways to achieve that same result.",
+              cohesion: "Sets up a concrete, affordable alternative in the closing sentence."
+            },
+            {
+              text: "For example, organizing a campus festival is a more cost-effective way to help students bond than funding an entire football team.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Concrete Cost-Effective Example",
+              rubricTag: "Rubric Move 3: Example",
+              structureDesc: "Concludes with a vivid, memorable comparison ('organizing a campus festival' vs. 'funding an entire football team').",
+              phrase: "For example, [gerund] is a more cost-effective way to... than [gerund].",
+              languageDesc: "Parallel gerund subjects/objects ('organizing... than funding...') create crisp, balanced academic prose.",
+              template: "For example, organizing campus-wide cultural events is a far more cost-effective way to build community than subsidizing expensive athletic programs.",
+              cohesion: "Closes the post cleanly with practical financial logic."
+            }
+          ]
+        },
+        {
+          id: "acad-8",
+          shortTitle: "8. Economy vs. Planet",
+          title: "Economic Growth vs. Environment — Political Science",
+          timeLimit: "10 Minutes",
+          professor: {
+            name: "Dr. Troutman",
+            text: "Today we're going to talk about the debate between economic growth and protecting the environment. Economic growth creates new jobs and gives people money they can use to improve their lives. On the other hand, if we protect the environment it can be enjoyed both by ourselves and future generations. If you had to choose between prioritizing economic growth or protecting the environment, which one would you choose? Why?"
+          },
+          students: [
+            {
+              name: "Alex",
+              text: "I would prioritize the environment. We only have one planet and if we don't take care of it, we won't have pleasant lives in the future. Economic growth can be important, but not at the expense of the environment. I think we need to shift towards renewable energy and environmentally-friendly technologies."
+            },
+            {
+              name: "Maggie",
+              text: "While I agree with Alex that environmental sustainability is important, I think that economic growth is the only way to solve many of the social and economic problems we face. We need a strong economy to create jobs and reduce poverty. Not only that, but when companies grow stronger, they can develop new technologies that solve our environmental problems."
+            }
+          ],
+          checklist: [
+            "Choose clearly between prioritizing economic growth or the environment.",
+            "Agree with and extend Alex's argument with specific health impacts.",
+            "Connect environmental damage to public healthcare systems.",
+            "Rebut Maggie's 'future green tech' argument with a realistic timeline critique."
+          ],
+          sentences: [
+            {
+              text: "This is a challenging topic, but I think we should prioritize the environment at this time.",
+              paragraphBreakAfter: false,
+              checklistIndex: 0,
+              role: "Concessive Opener + Clear Choice",
+              rubricTag: "Rubric Move 1: Stance",
+              structureDesc: "Acknowledges the difficulty of the trade-off ('This is a challenging topic') and chooses environmental protection unequivocally.",
+              phrase: "This is a challenging topic, but I think we should prioritize...",
+              languageDesc: "Adding 'at this time' gives the stance measured, realistic urgency.",
+              template: "This is a challenging dilemma, but I believe we must prioritize [chosen priority] at this time.",
+              cohesion: "Establishes the thesis before aligning with Alex."
+            },
+            {
+              text: "I strongly agree with Alex's idea that our lives will be unpleasant if we focus entirely on economic growth.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Peer Reference & Paraphrase",
+              rubricTag: "Rubric Move 2: Peer Engagement",
+              structureDesc: "Credits Alex and paraphrases his warning about ignoring environmental protection.",
+              phrase: "I strongly agree with [Student]'s idea that... if we focus entirely on...",
+              languageDesc: "First conditional ('will be unpleasant if we focus') captures future risk cleanly.",
+              template: "I strongly agree with [Student]'s point that quality of life will decline if we focus exclusively on [opposing priority].",
+              cohesion: "Prepares the reader for the writer's original expansion on *how* lives become unpleasant."
+            },
+            {
+              text: "I would add that if the environment is damaged by industrial development we'll all be more likely to suffer from serious ailments like cancer and lung disease.",
+              paragraphBreakAfter: false,
+              checklistIndex: 1,
+              role: "Original Extension (Public Health Impact)",
+              rubricTag: "Rubric Move 2: New Idea",
+              structureDesc: "Makes Alex's vague 'unpleasant lives' concrete by specifying severe pollution-linked illnesses ('cancer and lung disease').",
+              phrase: "I would add that if... we'll all be more likely to suffer from serious ailments like...",
+              languageDesc: "Strong academic collocations ('industrial development', 'serious ailments') elevate lexical precision.",
+              template: "I would add that unchecked [problem] increases the risk of serious health conditions such as [examples].",
+              cohesion: "Connects individual illnesses to a broader systemic cost in the next sentence."
+            },
+            {
+              text: "These sorts of illnesses can be a real strain on our medical systems.",
+              paragraphBreakAfter: false,
+              checklistIndex: 2,
+              role: "Systemic Economic Consequence",
+              rubricTag: "Rubric Move 3: Reasoning",
+              structureDesc: "Cleverly shows that environmental damage actually hurts the economy too by overloading public healthcare systems.",
+              phrase: "These sorts of [noun] can be a real strain on...",
+              languageDesc: "'These sorts of illnesses' links backward cohesively; 'a real strain on' is a natural, idiomatic collocation.",
+              template: "These consequences place a severe strain on public resources and healthcare systems.",
+              cohesion: "Completes the defense of Alex's side and pivots to rebutting Maggie."
+            },
+            {
+              text: "Maggie raised the relevant point that it's possible that profitable companies will someday solve all of our problems using new technology, but she doesn't mention that they might arrive far too late to be of use.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Concession + Urgency Rebuttal of Maggie",
+              rubricTag: "Rubric Move 4: Counterargument",
+              structureDesc: "Directly critiques Maggie's optimism about corporate green technology by introducing a crucial missing variable: time.",
+              phrase: "[Student] raised the relevant point that..., but she doesn't mention that... might arrive far too late to be of use.",
+              languageDesc: "Uses 'far too late to be of use'—an expressive, natural structure for highlighting urgency.",
+              template: "[Student B] raised the relevant point that [future solution] may eventually emerge, but he/she overlooks the risk that it could arrive far too late.",
+              cohesion: "Sets up a concrete example of slow technological timelines in the closing sentence."
+            },
+            {
+              text: "For example, it could take decades for an innovative company to create a source of clean energy.",
+              paragraphBreakAfter: false,
+              checklistIndex: 3,
+              role: "Concrete Timeline Illustration",
+              rubricTag: "Rubric Move 3: Example",
+              structureDesc: "Concludes with a realistic real-world example (clean energy R&D taking decades), proving why we cannot simply wait for corporate innovation.",
+              phrase: "For example, it could take decades for [agent] to...",
+              languageDesc: "Uses 'it could take [time] for [someone] to [verb]' to close the post with crisp, persuasive clarity.",
+              template: "For example, it can take decades for researchers and companies to develop scalable clean-energy alternatives.",
+              cohesion: "Reinforces the opening phrase ('at this time'), bringing the entire essay full circle."
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       APPLICATION STATE & RENDER ENGINE
+       ========================================================================== */
+    const state = {
+      mode: "email",        // 'email' | 'academic'
+      sampleIndex: 0,       // 0..7
+      activeStep: 0,        // Currently highlighted sentence index
+      maxRevealed: 0,       // Highest sentence index revealed so far
+      fullView: false       // Whether all sentences are unlocked at once
+    };
+
+    function getCurrentSample() {
+      return TOEFL_DATA[state.mode][state.sampleIndex];
+    }
+
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.sampleIndex = 0;
+      state.activeStep = 0;
+      state.maxRevealed = 0;
+      state.fullView = false;
+
+      document.getElementById("tab-email").classList.toggle("active", newMode === "email");
+      document.getElementById("tab-email").setAttribute("aria-selected", newMode === "email");
+      document.getElementById("tab-academic").classList.toggle("active", newMode === "academic");
+      document.getElementById("tab-academic").setAttribute("aria-selected", newMode === "academic");
+
+      document.getElementById("sample-bar-label").textContent =
+        newMode === "email" ? "Email Prompts (8):" : "Academic Discussions (8):";
+      document.getElementById("time-limit-badge").textContent =
+        newMode === "email" ? "7 Minutes" : "10 Minutes";
+      document.getElementById("checklist-heading").textContent =
+        newMode === "email" ? "Required Email Bullets" : "Rubric Score Moves";
+
+      renderSamplePills();
+      renderAll();
+    }
+
+    function selectSample(index) {
+      state.sampleIndex = index;
+      state.activeStep = 0;
+      state.maxRevealed = 0;
+      state.fullView = false;
+      renderSamplePills();
+      renderAll();
+    }
+
+    function renderSamplePills() {
+      const container = document.getElementById("sample-pills");
+      const list = TOEFL_DATA[state.mode];
+      container.innerHTML = list
+        .map((item, idx) => {
+          const isActive = idx === state.sampleIndex;
+          const cleanLabel = item.shortTitle.replace(/^\d+\.\s*/, "");
+          return `
+            <button class="sample-pill ${isActive ? "active" : ""}" onclick="selectSample(${idx})">
+              <span class="sample-num">${idx + 1}</span>
+              ${cleanLabel}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function renderPromptAndChecklist() {
+      const sample = getCurrentSample();
+      document.getElementById("prompt-title").textContent = sample.title;
+
+      const promptDiv = document.getElementById("prompt-content");
+      if (state.mode === "email") {
+        promptDiv.innerHTML = `
+          <div class="prompt-context">${sample.scenario}</div>
+          <p style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary);">${sample.recipient}</p>
+        `;
+      } else {
+        promptDiv.innerHTML = `
+          <div class="discussion-post">
+            <div class="discussion-post-author">
+              <span>${sample.professor.name}</span>
+              <span class="author-tag prof">Professor</span>
+            </div>
+            <div style="color: var(--text-secondary);">${sample.professor.text}</div>
+          </div>
+          ${sample.students
+            .map(
+              (st) => `
+            <div class="discussion-post">
+              <div class="discussion-post-author">
+                <span>${st.name}</span>
+                <span class="author-tag">Classmate</span>
+              </div>
+              <div style="color: var(--text-secondary);">${st.text}</div>
+            </div>
+          `
+            )
+            .join("")}
+        `;
+      }
+
+      // Determine which checklist items are satisfied by currently revealed sentences
+      const completedSet = new Set();
+      const limit = state.fullView ? sample.sentences.length - 1 : state.maxRevealed;
+      for (let i = 0; i <= limit; i++) {
+        const cIdx = sample.sentences[i].checklistIndex;
+        if (cIdx !== null && cIdx !== undefined) {
+          completedSet.add(cIdx);
+        }
+      }
+
+      const checklistEl = document.getElementById("checklist-items");
+      checklistEl.innerHTML = sample.checklist
+        .map((text, idx) => {
+          const done = completedSet.has(idx);
+          return `
+            <li class="checklist-item ${done ? "completed" : ""}">
+              <span class="check-box" aria-hidden="true">
+                ${
+                  done
+                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>`
+                    : ""
+                }
+              </span>
+              <span>${text}</span>
+            </li>
+          `;
+        })
+        .join("");
+
+      document.getElementById("checklist-score").textContent =
+        `${completedSet.size} / ${sample.checklist.length} Covered`;
+    }
+
+    function renderDocumentBody() {
+      const sample = getCurrentSample();
+      const bodyEl = document.getElementById("document-body");
+      const total = sample.sentences.length;
+      const limit = state.fullView ? total - 1 : state.maxRevealed;
+
+      let html = "";
+      sample.sentences.forEach((s, idx) => {
+        const isRevealed = idx <= limit;
+        const isActive = idx === state.activeStep;
+        const stateClass = !isRevealed
+          ? "unrevealed"
+          : isActive
+          ? "revealed active-focus"
+          : "revealed";
+
+        html += `<span class="sentence-block ${stateClass}" onclick="focusSentence(${idx})" title="Click to inspect Sentence ${idx + 1}"><span class="sentence-num-tag">S${idx + 1}</span>${s.text}</span> `;
+
+        if (isRevealed && s.paragraphBreakAfter) {
+          html += `<span class="paragraph-break"></span>`;
+        }
+      });
+
+      if (!state.fullView && limit < total - 1) {
+        const remaining = total - 1 - limit;
+        html += `
+          <div class="ghost-hint">
+            <span><strong>${remaining}</strong> more sentence${remaining > 1 ? "s" : ""} hidden below. Step forward to see how the writer continues weaving the response.</span>
+            <button class="btn btn-primary" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;" onclick="stepNext()">Reveal S${limit + 2}</button>
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = html;
+    }
+
+    function renderInspector() {
+      const sample = getCurrentSample();
+      const total = sample.sentences.length;
+      const current = sample.sentences[state.activeStep];
+
+      document.getElementById("inspector-step-label").textContent =
+        `X-RAY SCAN: SENTENCE ${state.activeStep + 1} OF ${total}`;
+      document.getElementById("inspector-rubric-tag").textContent = current.rubricTag;
+      document.getElementById("xray-role-title").textContent = current.role;
+      document.getElementById("xray-structure-desc").textContent = current.structureDesc;
+      document.getElementById("xray-phrase-chip").textContent = `"${current.phrase}"`;
+      document.getElementById("xray-language-desc").textContent = current.languageDesc;
+      document.getElementById("xray-template-text").textContent = current.template;
+      document.getElementById("xray-cohesion-text").textContent = current.cohesion;
+
+      // Update Controls & Progress Bar
+      document.getElementById("btn-prev").disabled = state.activeStep === 0;
+      document.getElementById("btn-next").disabled = state.activeStep >= total - 1;
+
+      const btnRevealAll = document.getElementById("btn-reveal-all");
+      btnRevealAll.classList.toggle("active", state.fullView);
+      document.getElementById("reveal-all-label").textContent = state.fullView
+        ? "Step-by-Step Mode"
+        : "Full X-Ray View";
+
+      const pct = Math.round(((state.activeStep + 1) / total) * 100);
+      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+      document.getElementById("progress-text").textContent = `Sentence ${state.activeStep + 1} of ${total}`;
+    }
+
+    function renderAll() {
+      renderPromptAndChecklist();
+      renderDocumentBody();
+      renderInspector();
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CONTROLS & KEYBOARD SHORTCUTS
+       ========================================================================== */
+    function stepNext() {
+      const total = getCurrentSample().sentences.length;
+      if (state.activeStep < total - 1) {
+        state.activeStep += 1;
+        if (state.activeStep > state.maxRevealed) {
+          state.maxRevealed = state.activeStep;
+        }
+        renderAll();
+      }
+    }
+
+    function stepPrev() {
+      if (state.activeStep > 0) {
+        state.activeStep -= 1;
+        renderAll();
+      }
+    }
+
+    function focusSentence(idx) {
+      state.activeStep = idx;
+      if (idx > state.maxRevealed) {
+        state.maxRevealed = idx;
+      }
+      renderAll();
+    }
+
+    function toggleRevealAll() {
+      state.fullView = !state.fullView;
+      if (state.fullView) {
+        state.maxRevealed = getCurrentSample().sentences.length - 1;
+      }
+      renderAll();
+    }
+
+    function resetSample() {
+      state.activeStep = 0;
+      state.maxRevealed = 0;
+      state.fullView = false;
+      renderAll();
+    }
+
+    function toggleModal(open) {
+      const modal = document.getElementById("template-modal");
+      modal.classList.toggle("open", open);
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById("template-modal").addEventListener("click", (e) => {
+      if (e.target.id === "template-modal") {
+        toggleModal(false);
+      }
+    });
+
+    // Keyboard navigation for fast study sessions
+    document.addEventListener("keydown", (e) => {
+      const modalOpen = document.getElementById("template-modal").classList.contains("open");
+      if (e.key === "Escape" && modalOpen) {
+        toggleModal(false);
+        return;
+      }
+      if (modalOpen) return;
+
+      if (e.key === "ArrowRight" || e.key === " ") {
+        if (document.activeElement.tagName !== "BUTTON") {
+          e.preventDefault();
+          stepNext();
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (document.activeElement.tagName !== "BUTTON") {
+          e.preventDefault();
+          stepPrev();
+        }
+      }
+    });
+
+    // Boot application
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSamplePills();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
